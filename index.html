@@ -218,6 +218,14 @@ footer .btn{margin-left:8px}
 <div class="acts"><button class="btn sm" data-close>Gata</button><button class="btn ghost sm" data-act="reset">Șterge progresul elevului</button><button class="btn ghost sm" data-act="pOut">Ieși din regimul profesor</button></div></div>
 </div></div>
 
+<style>
+#bMus{position:fixed;right:14px;bottom:14px;z-index:25;width:56px;height:56px;border-radius:50%;border:3px solid #d9a441;background:linear-gradient(#d23a3f,#97191d);color:#fff;cursor:pointer;box-shadow:0 6px 16px #0006;display:grid;place-items:center;padding:0}
+#bMus svg{width:26px;height:26px}#bMus.off{background:#5a4640;opacity:.85}#bMus.off .sl{display:block}#bMus .sl{display:none}
+#bMus:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+#musT{position:fixed;right:78px;bottom:24px;z-index:25;background:#fbf5ea;color:#2b1a14;border:2px solid #d9a441;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none}
+#musT.on{opacity:1}
+</style>
+<button id="bMus" class="off" data-act="music" aria-label="Pornește muzica de Crăciun" title="Muzică de Crăciun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="#fff" stroke-width="2.4"/></svg></button><span id="musT"></span>
 <footer><div class="band" style="margin-bottom:16px"></div>Profesor: Sergiu Godovaniuc <button class="btn ghost sm" data-act="prof" id="bProf">Regim profesor</button></footer>
 
 <script>
@@ -487,7 +495,8 @@ function act(a){
  else if(a==='reset'){const n=S.name,c=S.cls;S=blank();S.name=n;S.cls=c;save();$('#mProf').classList.remove('on');show(S.name?'vHub':'vStart')}
  else if(a==='resume')show('vHub');
  else if(a==='logout')show('vStart');
- else if(a==='copy')copyRes()}
+ else if(a==='copy')copyRes();
+ else if(a==='music')setMusic(!mus)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-go]');if(!b)return;
  if(b.dataset.go){show(b.dataset.go)}
  else if(b.dataset.m){show('vMis');renderMis(b.dataset.m)}
@@ -502,6 +511,29 @@ function copyRes(){const T=total(),got=MK.reduce((a,k)=>a+gotN(k),0);const txt=[
 /* ---------- ninsoarea ---------- */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(90,innerWidth/12|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2.4,v:.3+Math.random()*.8,w:Math.random()*6}))};rs();addEventListener('resize',rs);
  const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';for(const f of fl){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(tick)};tick()}
+
+/* ---------- muzica de Crăciun (melodii tradiționale, sintetizate) ---------- */
+const SONGS=[
+ {n:'Jingle Bells',bpm:150,sb:true,m:'E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2,E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,G4 1,G4 1,F4 1,D4 1,C4 4'},
+ {n:'Noapte de vis (Silent Night)',bpm:84,m:'G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1.5,G4 .5,E4 1,G4 1.5,F4 .5,D4 1,C4 4'},
+ {n:'We Wish You a Merry Christmas',bpm:132,m:'D4 1,G4 1,G4 .5,A4 .5,G4 .5,F#4 .5,E4 1,E4 1,E4 1,A4 1,A4 .5,B4 .5,A4 .5,G4 .5,F#4 1,D4 1,D4 1,B4 1,B4 .5,C5 .5,B4 .5,A4 .5,G4 1,E4 1,D4 .5,D4 .5,E4 1,A4 1,F#4 1,G4 3'},
+ {n:'Deck the Halls',bpm:126,m:'G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,R 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,R 2,D4 1.5,E4 .5,F4 1,D4 1,E4 1.5,F4 .5,G4 1,D4 1,E4 .5,F#4 .5,G4 1,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2,R 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,A4 .5,A4 .5,A4 .5,A4 .5,G4 1.5,F4 .5,E4 1,D4 1,C4 2'}];
+const NI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const n2f=s=>{const m=s.match(/^([A-G])(#?)(\d)$/);return 440*Math.pow(2,(NI[m[1]]+(m[2]?1:0)+12*(+m[3]+1)-69)/12)};
+let AC=null,mus=false,songI=0,sg=null,musTO=0;
+function bell(t,f,d,g){const o=AC.createOscillator(),o2=AC.createOscillator(),v=AC.createGain(),v2=AC.createGain();o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2.01;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.32,t+.01);v.gain.exponentialRampToValueAtTime(.001,t+Math.max(.6,d*1.6));v2.gain.setValueAtTime(0,t);v2.gain.linearRampToValueAtTime(.09,t+.01);v2.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(v).connect(g);o2.connect(v2).connect(g);o.start(t);o2.start(t);o.stop(t+Math.max(.7,d*1.7));o2.stop(t+.4)}
+function bass(t,f,d,g){const o=AC.createOscillator(),v=AC.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.16,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(g);o.start(t);o.stop(t+d+.05)}
+let NB=null;function sleigh(t,g){if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.15,AC.sampleRate);const c=NB.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,3)}const s=AC.createBufferSource(),hp=AC.createBiquadFilter(),v=AC.createGain();s.buffer=NB;hp.type='highpass';hp.frequency.value=6000;v.gain.value=.12;s.connect(hp).connect(v).connect(g);s.start(t)}
+function playSong(){if(!mus)return;const S=SONGS[songI%SONGS.length];songI++;const b=60/S.bpm;sg=AC.createGain();sg.gain.value=.55;sg.connect(AC.destination);let t=AC.currentTime+.15,beat=0;const t0=t;
+ S.m.split(',').forEach(x=>{const[nm,dd]=x.trim().split(' '),d=+dd*b;if(nm!=='R'){const f=n2f(nm);bell(t,f,d,sg);if(Math.abs(beat%2)<.01)bass(t,f/2/(f>500?2:1),Math.min(d,b*2),sg)}t+=d;beat+=+dd});
+ if(S.sb)for(let x=t0;x<t;x+=b/2)sleigh(x,sg);
+ const T=$('#musT');T.textContent='♪ '+S.n;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000);
+ musTO=setTimeout(playSong,(t-AC.currentTime+2)*1000)}
+function setMusic(on){mus=on;const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește muzica':'Pornește muzica de Crăciun');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}
+ if(on){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();clearTimeout(musTO);playSong()}catch(e){}}
+ else{clearTimeout(musTO);if(sg){try{sg.gain.setTargetAtTime(0,AC.currentTime,.08);const g=sg;setTimeout(()=>g.disconnect(),600)}catch(e){}}sg=null}}
+let musPref='1';try{musPref=localStorage.getItem('sarbatoriFractii_music')||'1'}catch(e){}
+document.addEventListener('pointerdown',function first(ev){document.removeEventListener('pointerdown',first,true);if(ev.target.closest&&ev.target.closest('#bMus'))return;if(musPref==='1'&&!mus)setTimeout(()=>{if(!mus)setMusic(true)},50)},true);
 
 renderStart();
 }
