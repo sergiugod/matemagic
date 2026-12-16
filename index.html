@@ -188,6 +188,8 @@ button{font:inherit}
 .cmp button{width:66px;height:56px;font:800 28px Nunito;border-radius:14px;border:2px solid var(--line);background:#fff;color:#2b1a14;cursor:pointer}
 .cmp button:hover{border-color:var(--red)}
 .cin{width:58px;font:800 19px Nunito;text-align:center;padding:4px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#2b1a14;min-height:40px;vertical-align:middle;margin:2px}sup .cin{width:46px;font-size:15px;min-height:32px}
+.pad{display:grid;grid-template-columns:repeat(4,56px);gap:6px;flex:none}.pad button{height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14;font:800 22px Nunito;cursor:pointer;touch-action:manipulation}.pad button:active{background:#f3cb6b}.pad .nx{grid-column:3/5;font-size:14px;background:var(--paper2);color:var(--ink)}
+#exQ input.act,#exA input.act{border-color:#b3262b;box-shadow:0 0 0 3px #b3262b33}
 .kp button{width:48px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper2);color:var(--ink);font:800 22px Nunito;cursor:pointer}
 .note{font-size:13px;color:var(--mut);margin:4px 0 0}
 .fb{margin-top:12px;padding:12px 14px;border-radius:14px;display:none;font-size:16px}
@@ -503,8 +505,13 @@ const G7={
   3:()=>{let a,b;do{a=rnd(2,6);b=rnd(1,9)}while(gcd(a,b)!==1);return{q:`Descompuneți: ${a*a}x<sup>2</sup> ${MI} ${2*a*b}x + ${b*b} = (${BX(0)}x ${MI} ${BX(1)})<sup>2</sup>`,t:'coef',a:[a,b],s:[`${a*a}x<sup>2</sup> = (${a}x)<sup>2</sup>, ${b*b} = ${b}<sup>2</sup>.`,`Verificăm termenul din mijloc: 2 · ${a}x · ${b} = ${2*a*b}x.`,`Răspuns: (${a}x − ${b})<sup>2</sup>.`]}}},
  a_comb:{2:()=>{const m=rnd(2,7),k=rnd(2,9);if(Math.random()<.5)return{q:`Descompuneți: ${m}x<sup>2</sup> ${MI} ${m*k*k} = ${m}(x ${MI} ${BX(0)})(x + ${BX(1)})`,t:'coef',a:[k,k],s:[`Factorul comun: ${m}(x<sup>2</sup> − ${k*k}).`,`Diferența pătratelor: ${m}(x − ${k})(x + ${k}).`]};return{q:`Descompuneți: x<sup>3</sup> ${MI} ${k*k}x = x(x ${MI} ${BX(0)})(x + ${BX(1)})`,t:'coef',a:[k,k],s:[`Factorul comun: x(x<sup>2</sup> − ${k*k}).`,`Diferența pătratelor: x(x − ${k})(x + ${k}).`]}},
   3:()=>{if(Math.random()<.5){const k=rnd(2,12);return{q:`Rezolvați ecuația x<sup>3</sup> ${MI} ${k*k}x = 0. Scrieți cea mai mare soluție.`,t:'val',a:qn(k,1),s:[`Descompunem: x(x − ${k})(x + ${k}) = 0.`,`Soluțiile: x = 0, x = ${k}, x = ${MI}${k}.`,`Cea mai mare: ${k}.`]}}const c=rnd(2,5),m=rnd(51,89),n=100-m;return{q:`Calculați rațional: ${c} · ${m}<sup>2</sup> ${MI} ${c} · ${n}<sup>2</sup>`,t:'int',a:c*(m*m-n*n),s:[`Factorul comun: ${c}(${m}<sup>2</sup> − ${n}<sup>2</sup>).`,`Diferența pătratelor: ${c}(${m} − ${n})(${m} + ${n}) = ${c} · ${m-n} · 100.`,`Rezultat: ${c*(m*m-n*n)}.`]}}}};
-const KP=`<div class="kp row" style="gap:6px">${['−',',','/'].map(c=>`<button type="button" data-kp="${c==='−'?'-':c}" aria-label="Inserează ${c}">${c}</button>`).join('')}</div>`;
-let lastIn=null;document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#exA input,#exQ input'))lastIn=e.target});
+const KP='';
+let lastIn=null;function actIn(el){document.querySelectorAll('#exA input.act,#exQ input.act').forEach(x=>x.classList.remove('act'));lastIn=el;if(el)el.classList.add('act')}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#exA input,#exQ input'))actIn(e.target)});
+const PADK=[['7','7'],['8','8'],['9','9'],['⌫','del'],['4','4'],['5','5'],['6','6'],['−','-'],['1','1'],['2','2'],['3','3'],[',',','],['0','0'],['/','/'],['Căsuța următoare','next']];
+const PAD=`<div class="pad" aria-label="Tastatură">${PADK.map(([l,v])=>`<button type="button" data-kp="${v}" aria-label="${v==='del'?'Șterge':v==='next'?'Căsuța următoare':l}"${v==='next'?' class="nx"':''}>${l}</button>`).join('')}</div>`;
+function kpPress(v){const ins=[...document.querySelectorAll('#exQ input,#exA input')].filter(x=>!x.disabled);if(!ins.length)return;let el=lastIn&&ins.includes(lastIn)?lastIn:ins[0];
+ if(v==='next'){el=ins[(ins.indexOf(el)+1)%ins.length]}else if(v==='del')el.value=el.value.slice(0,-1);else el.value+=v;actIn(el)}
 /* ---------- starea ---------- */
 const KEY='sarbatoriFractii_v1',CKEY='sarbatoriFractii_cfg3';
 const blank=()=>({name:'',cls:'',grade:5,done:{tree:{},table:{},gifts:{},carols:{}},st:{ok:0,first:0,stars:0,tries:0}});
@@ -548,6 +555,7 @@ function drawEx(){const e=cur.ex;$('#exTp').textContent=TOPS[S.grade||5][e.tp];$
  else if(e.t==='coef'){$('#exQ').innerHTML=e.q.replace(/\[\[(\d)\]\]/g,(_,i)=>`<input class="cin" id="c${i}" inputmode="text" aria-label="Căsuța ${+i+1}" autocomplete="off">`);A.innerHTML=`${KP}<p class="note" style="flex:1 1 220px">Completează căsuțele. Scrie numerele cu semnul lor, de exemplu ${MI}5. Coeficientul 1 se scrie 1.</p>`}
  else if(e.t==='multi')A.innerHTML=`<div class="row" style="gap:18px">${e.src.map(([a,b],i)=>`<span class="row" style="gap:6px;flex-wrap:nowrap">${F(a,b)} = <span class="fin"><input id="mN${i}" inputmode="numeric" aria-label="Numărătorul ${i+1}" autocomplete="off" style="width:64px"><hr style="width:72px"><input id="mD${i}" inputmode="numeric" aria-label="Numitorul ${i+1}" autocomplete="off" style="width:64px"></span></span>`).join('')}</div><p class="note">Scrie fiecare fracție cu numitorul comun.</p>`;
  else A.innerHTML=`<div class="cmp row">${e.o.map((c,i)=>`<button data-cmp="${esc(c)}" ${e.ol||c.length>1?'style="width:auto;min-width:66px;padding:4px 16px;font-size:18px;height:auto;min-height:56px"':''}>${e.ol?e.ol[i]:esc(c)}</button>`).join('')}</div><p class="note">${e.ol||e.o[0].length>1?'Alege varianta potrivită.':'Alege semnul potrivit.'}</p>`;
+ const ins=[...document.querySelectorAll('#exQ input,#exA input')];ins.forEach(x=>{x.setAttribute('inputmode','none');x.setAttribute('autocomplete','off')});if(ins.length){A.insertAdjacentHTML('beforeend',PAD);actIn(ins[0])}else lastIn=null;
  const F_=$('#exF');F_.className='fb';F_.innerHTML='';
  $('#exB').innerHTML=(e.t!=='ch'?`<button class="btn" data-act="check">Verifică</button>`:'')+`<button class="btn ghost sm" data-act="close">Închide</button>`;
  $('#exProf').hidden=!prof;if(prof)$('#exSol').innerHTML=`<details><summary style="cursor:pointer;font-weight:800">Arată răspunsul și rezolvarea</summary><p style="margin:6px 0">Răspuns: <span style="font-weight:800">${ansH(e)}</span></p>${solH(e)}</details>`}
@@ -604,7 +612,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-g
  else if(b.dataset.m){show('vMis');renderMis(b.dataset.m)}
  else if(b.dataset.buy)openEx(curM,b.dataset.buy);
  else if(b.dataset.give&&prof){const it=MS[curM].items.find(i=>i.id===b.dataset.give);S.done[curM][it.id]=true;S.st.stars+=it.lvl;save();renderMis(curM,it.id)}
- else if(b.dataset.kp){const el=lastIn&&document.body.contains(lastIn)?lastIn:document.querySelector('#exA input,#exQ input');if(el&&!el.disabled){el.value+=b.dataset.kp;el.focus()}}
+ else if(b.dataset.kp)kpPress(b.dataset.kp);
  else if(b.dataset.cmp)check(b.dataset.cmp);
  else if(b.hasAttribute('data-close'))b.closest('.modal').classList.remove('on');
  else if(b.dataset.act)act(b.dataset.act)});
@@ -634,12 +642,16 @@ function playSong(){if(!mus)return;const S=SONGS[songI%SONGS.length];songI++;con
  const T=$('#musT');T.textContent='♪ '+S.n;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000);
  musTO=setTimeout(playSong,(t-AC.currentTime+2)*1000)}
 /* Colinde de pe YouTube: ID-uri de videoclipuri sau un playlist puse aici se aud la toți elevii */
-const YT_DEFAULT='https://www.youtube.com/watch?v=6UDn6GOlFIw&list=RD6UDn6GOlFIw';
+const YT_DEFAULT='';
+/* Fișiere audio (de ex. colinde MP3 puse în folderul muzica/ din depozit) — se aud fără nicio fereastră */
+const AUDIO=[];let AU=null,auI=0;
 function ytSrc(){const s=(C.yt||YT_DEFAULT||'').trim();if(!s)return '';let m=s.match(/[?&]list=([\w-]+)/),v=s.match(/[?&]v=([\w-]{11})/);if(m&&v)return `https://www.youtube-nocookie.com/embed/${v[1]}?list=${m[1]}&autoplay=1&loop=1`;if(m)return `https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}&autoplay=1&loop=1`;m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/);if(m)return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&loop=1&playlist=${m[1]}`;return ''}
 function setMusic(on){mus=on;const ys=ytSrc(),YB=$('#ytBox');
  if(ys){const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește colindele':'Pornește colindele');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}clearTimeout(musTO);if(sg){try{sg.disconnect()}catch(e){}sg=null}
   if(on){$('#ytF').innerHTML=`<iframe src="${ys}" title="Colinde" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;YB.style.height='';YB.classList.add('on')}else{$('#ytF').innerHTML='';YB.classList.remove('on')}return}
- YB.classList.remove('on');$('#ytF').innerHTML='';const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește muzica':'Pornește muzica de Crăciun');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}
+ YB.classList.remove('on');$('#ytF').innerHTML='';
+ if(AUDIO.length){const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește colindele':'Pornește colindele');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}if(on){if(!AU){AU=new Audio();AU.volume=.5;AU.addEventListener('ended',()=>{auI=(auI+1)%AUDIO.length;AU.src=AUDIO[auI];AU.play().catch(()=>{})})}if(!AU.src)AU.src=AUDIO[auI];AU.play().catch(()=>{})}else if(AU)AU.pause();return}
+ const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește muzica':'Pornește muzica de Crăciun');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}
  if(on){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();clearTimeout(musTO);playSong()}catch(e){}}
  else{clearTimeout(musTO);if(sg){try{sg.gain.setTargetAtTime(0,AC.currentTime,.08);const g=sg;setTimeout(()=>g.disconnect(),600)}catch(e){}}sg=null}}
 let musPref='1';try{musPref=localStorage.getItem('sarbatoriFractii_music')||'1'}catch(e){}
