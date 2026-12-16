@@ -642,7 +642,7 @@ function playSong(){if(!mus)return;const S=SONGS[songI%SONGS.length];songI++;con
  const T=$('#musT');T.textContent='♪ '+S.n;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000);
  musTO=setTimeout(playSong,(t-AC.currentTime+2)*1000)}
 /* Colinde de pe YouTube: ID-uri de videoclipuri sau un playlist puse aici se aud la toți elevii */
-const YT_DEFAULT='';
+const YT_DEFAULT='https://www.youtube.com/watch?v=6UDn6GOlFIw&list=RD6UDn6GOlFIw';
 /* Fișiere audio (de ex. colinde MP3 puse în folderul muzica/ din depozit) — se aud fără nicio fereastră */
 const AUDIO=[];let AU=null,auI=0;
 function ytSrc(){const s=(C.yt||YT_DEFAULT||'').trim();if(!s)return '';let m=s.match(/[?&]list=([\w-]+)/),v=s.match(/[?&]v=([\w-]{11})/);if(m&&v)return `https://www.youtube-nocookie.com/embed/${v[1]}?list=${m[1]}&autoplay=1&loop=1`;if(m)return `https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}&autoplay=1&loop=1`;m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/);if(m)return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&loop=1&playlist=${m[1]}`;return ''}
