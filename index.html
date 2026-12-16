@@ -214,6 +214,10 @@ footer .btn{margin-left:8px}
 <div class="db pf"><div id="topics"></div>
 <hr style="border:0;border-top:2px dashed var(--line)">
 <label><input type="checkbox" id="cIrr"> Cere rezultatul ca fracție ireductibilă</label>
+<hr style="border:0;border-top:2px dashed var(--line)">
+<div style="display:grid;gap:6px;font-weight:600">Colinde de pe YouTube: lipiți linkul unui videoclip sau al unui playlist
+<input id="cYt" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." style="font:600 15px Nunito;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14;min-height:44px"></div>
+<p class="note">Linkul se păstrează doar pe acest dispozitiv (de exemplu calculatorul de la tablă). Dacă rămâne gol, se cântă melodiile de Crăciun din aplicație.</p>
 <p class="note">În regimul profesor, la fiecare exercițiu apar butoanele „Arată rezolvarea”, „Alt exercițiu” și „Acordă obiectul”.</p>
 <div class="acts"><button class="btn sm" data-close>Gata</button><button class="btn ghost sm" data-act="reset">Șterge progresul elevului</button><button class="btn ghost sm" data-act="pOut">Ieși din regimul profesor</button></div></div>
 </div></div>
@@ -224,8 +228,12 @@ footer .btn{margin-left:8px}
 #bMus:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 #musT{position:fixed;right:78px;bottom:24px;z-index:25;background:#fbf5ea;color:#2b1a14;border:2px solid #d9a441;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none}
 #musT.on{opacity:1}
+#ytBox{position:fixed;right:14px;bottom:80px;z-index:25;width:256px;background:#1b0b08;border:3px solid #d9a441;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #0007;display:none}
+#ytBox.on{display:block}#ytBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#ytBox div{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;color:#ffe3b0;font-size:13px;font-weight:700}
+#ytBox button{background:none;border:0;color:#ffe3b0;font:800 13px Nunito;cursor:pointer;min-height:32px}
 </style>
-<button id="bMus" class="off" data-act="music" aria-label="Pornește muzica de Crăciun" title="Muzică de Crăciun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="#fff" stroke-width="2.4"/></svg></button><span id="musT"></span>
+<button id="bMus" class="off" data-act="music" aria-label="Pornește muzica de Crăciun" title="Muzică de Crăciun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="#fff" stroke-width="2.4"/></svg></button><span id="musT"></span><div id="ytBox" aria-label="Colinde"><div><span>Colinde</span><button data-act="ytmin">Ascunde</button></div><span id="ytF"></span></div>
 <footer><div class="band" style="margin-bottom:16px"></div>Profesor: Sergiu Godovaniuc <button class="btn ghost sm" data-act="prof" id="bProf">Regim profesor</button></footer>
 
 <script>
@@ -480,8 +488,8 @@ function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won)renderMis(cu
 /* ---------- evenimente ---------- */
 $('#fStart').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#inName').value.trim();if(!n)return;S=blank();S.name=n;S.cls=$('#inCls').value.trim();save();show('vHub')});
 $('#fPin').addEventListener('submit',ev=>{ev.preventDefault();if($('#inPin').value==='2026'){prof=true;$('#mPin').classList.remove('on');$('#bProf').textContent='Setări profesor';openProf()}else $('#pinMsg').textContent='PIN greșit.';$('#inPin').value=''});
-function openProf(){$('#topics').innerHTML=Object.entries(TOP).map(([k,v])=>`<label><input type="checkbox" data-tp="${k}" ${C.topics.includes(k)?'checked':''}> ${v}</label>`).join('');$('#cIrr').checked=C.irr;$('#mProf').classList.add('on')}
-$('#mProf').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.tp){C.topics=[...document.querySelectorAll('[data-tp]:checked')].map(x=>x.dataset.tp);if(!C.topics.length){t.checked=true;C.topics=[t.dataset.tp]}}if(t.id==='cIrr')C.irr=t.checked;saveC()});
+function openProf(){$('#topics').innerHTML=Object.entries(TOP).map(([k,v])=>`<label><input type="checkbox" data-tp="${k}" ${C.topics.includes(k)?'checked':''}> ${v}</label>`).join('');$('#cIrr').checked=C.irr;$('#cYt').value=C.yt||'';$('#mProf').classList.add('on')}
+$('#mProf').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.tp){C.topics=[...document.querySelectorAll('[data-tp]:checked')].map(x=>x.dataset.tp);if(!C.topics.length){t.checked=true;C.topics=[t.dataset.tp]}}if(t.id==='cIrr')C.irr=t.checked;if(t.id==='cYt'){C.yt=t.value.trim();if(mus){setMusic(false);setMusic(true)}}saveC()});
 $('#mEx').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){ev.preventDefault();act('check')}});
 function act(a){
  if(a==='check'&&cur){const e=cur.ex;check(e.t==='frac'?[$('#aN').value.trim(),$('#aD').value.trim()]:e.t==='mix'?[$('#aW').value.trim(),$('#aN').value.trim(),$('#aD').value.trim()]:e.t==='multi'?e.src.map((_,i)=>[$('#mN'+i).value.trim(),$('#mD'+i).value.trim()]):$('#aI').value.trim())}
@@ -496,7 +504,8 @@ function act(a){
  else if(a==='resume')show('vHub');
  else if(a==='logout')show('vStart');
  else if(a==='copy')copyRes();
- else if(a==='music')setMusic(!mus)}
+ else if(a==='music')setMusic(!mus);
+ else if(a==='ytmin'){const b=$('#ytBox');b.style.height=b.style.height?'':'34px'}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-go]');if(!b)return;
  if(b.dataset.go){show(b.dataset.go)}
  else if(b.dataset.m){show('vMis');renderMis(b.dataset.m)}
@@ -529,7 +538,13 @@ function playSong(){if(!mus)return;const S=SONGS[songI%SONGS.length];songI++;con
  if(S.sb)for(let x=t0;x<t;x+=b/2)sleigh(x,sg);
  const T=$('#musT');T.textContent='♪ '+S.n;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000);
  musTO=setTimeout(playSong,(t-AC.currentTime+2)*1000)}
-function setMusic(on){mus=on;const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește muzica':'Pornește muzica de Crăciun');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}
+/* Colinde de pe YouTube: ID-uri de videoclipuri sau un playlist puse aici se aud la toți elevii */
+const YT_DEFAULT='';
+function ytSrc(){const s=(C.yt||YT_DEFAULT||'').trim();if(!s)return '';let m=s.match(/[?&]list=([\w-]+)/);if(m)return `https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}&autoplay=1&loop=1`;m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/);if(m)return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&loop=1&playlist=${m[1]}`;return ''}
+function setMusic(on){mus=on;const ys=ytSrc(),YB=$('#ytBox');
+ if(ys){const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește colindele':'Pornește colindele');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}clearTimeout(musTO);if(sg){try{sg.disconnect()}catch(e){}sg=null}
+  if(on){$('#ytF').innerHTML=`<iframe src="${ys}" title="Colinde" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;YB.style.height='';YB.classList.add('on')}else{$('#ytF').innerHTML='';YB.classList.remove('on')}return}
+ YB.classList.remove('on');$('#ytF').innerHTML='';const B=$('#bMus');B.classList.toggle('off',!on);B.setAttribute('aria-label',on?'Oprește muzica':'Pornește muzica de Crăciun');try{localStorage.setItem('sarbatoriFractii_music',on?'1':'0')}catch(e){}
  if(on){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();clearTimeout(musTO);playSong()}catch(e){}}
  else{clearTimeout(musTO);if(sg){try{sg.gain.setTargetAtTime(0,AC.currentTime,.08);const g=sg;setTimeout(()=>g.disconnect(),600)}catch(e){}}sg=null}}
 let musPref='1';try{musPref=localStorage.getItem('sarbatoriFractii_music')||'1'}catch(e){}
