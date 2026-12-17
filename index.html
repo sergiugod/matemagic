@@ -575,9 +575,9 @@ function sceneTree(d,o={}){const P=o.pos||S.pos||{};let s=PH('brad.jpg','Bradul 
  s+=`</g>`;const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
  gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790,620,420,830,700][i],y=[505,505,522,522,526,528,510,510,534,524,524,535][i];s+=`<g transform="translate(${x} ${y}) scale(.6)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
  return s+'</svg>'}
-const TPOS={placinta:[150,432],sarmale:[300,432],covrigi:[450,432],parjoale:[600,432],cozonac:[750,436],uzvar:[890,410],racituri:[90,505],nuci:[230,508],julfa:[370,505],colac:[510,502],friptura:[650,505],mere:[790,505]};
+const TPOS={placinta:[230,392],sarmale:[372,392],covrigi:[512,392],cozonac:[652,394],uzvar:[790,380],racituri:[170,452],parjoale:[310,452],colac:[450,452],friptura:[590,452],julfa:[730,452],nuci:[315,496],mere:[575,496]};
 function sceneTable(d,o={}){let s=PH('masa.jpg','Masa de Crăciun');
- TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(.98)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+16}" rx="48" ry="14" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
+ TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(.86)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+14}" rx="42" ry="12" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
  return s+'</svg>'}
 const GPOS=[[540,450],[610,450],[680,450],[750,450],[500,494],[590,494],[680,494],[770,494],[470,540],[580,540],[690,540],[800,540]];
 function sceneGifts(d,o={}){let s=PH('cadouri.jpg','Magazinul de cadouri');
