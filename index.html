@@ -59,6 +59,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 <pattern id="pEmb" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M7 1.5L12.5 7 7 12.5 1.5 7z" fill="none" stroke="#b3262b" stroke-width="2"/><rect x="5.6" y="5.6" width="2.8" height="2.8" fill="#1d1d1d"/></pattern>
 <pattern id="pEmbW" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fbf5ea"/><path d="M7 1.5L12.5 7 7 12.5 1.5 7z" fill="none" stroke="#b3262b" stroke-width="2"/><rect x="5.6" y="5.6" width="2.8" height="2.8" fill="#1d1d1d"/></pattern>
 <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".55"/></filter>
 <clipPath id="cpP"><circle r="20"/></clipPath>
 </defs>
 </svg>
@@ -142,7 +143,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .med div,.arc div{width:100%;height:100%;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 50% 35%,#1c2f45,#081220);display:grid;place-items:center}
 .arc{width:100%;aspect-ratio:4/3;border-radius:80px 80px 14px 14px;padding:2px;background:linear-gradient(160deg,rgba(244,206,116,.75),rgba(124,22,34,.55),rgba(212,161,62,.45))}
 .arc div{border-radius:78px 78px 12px 12px}
-.card svg{width:78%;height:78%}.med svg{width:76%;height:76%}
+.card svg{width:78%;height:78%}.med div,.arc div{position:relative}.card .med img,.card .arc img{position:absolute;left:12%;top:12%;width:76%;height:76%;object-fit:contain}.vg span,.dh .ic,.roy .em span{position:relative}.vg span img,.dh .ic img,.roy .em span img{position:absolute;left:9%;top:9%;width:82%;height:82%;object-fit:contain}.med svg{width:76%;height:76%}
 .card.lk .med div svg,.card.lk .arc div svg{filter:grayscale(.55) brightness(.5)}
 .tl{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-top:10px}
 .nm{font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff6e3;margin-top:3px}
@@ -336,18 +337,18 @@ function garland(sw=GSW){let s='';let n=0;sw.forEach(([a,c,b])=>{for(let t=0;t<=
 
 /* ---------- misiunile ---------- */
 const TREE=[
- {id:'nuca',name:'Nucă aurită',lvl:1,k:'nut',x:170,y:140},
- {id:'clopotel',name:'Clopoțel argintiu',lvl:1,k:'bell',x:234,y:186},
- {id:'con',name:'Con de brad auriu',lvl:1,k:'cone',x:150,y:252},
- {id:'turta',name:'Turtă dulce glazurată',lvl:1,k:'ginger',x:254,y:266},
- {id:'glrosu',name:'Glob roșu',lvl:2,k:'ball',c:'red',x:196,y:214},
- {id:'glalbastru',name:'Glob albastru',lvl:2,k:'ball',c:'blue',x:128,y:338},
- {id:'glverde',name:'Glob smarald',lvl:2,k:'ball',c:'green',x:276,y:344},
- {id:'glauriu',name:'Glob auriu',lvl:2,k:'ball',c:'gold',x:206,y:300},
- {id:'beculete',name:'Șirag de beculețe',lvl:2,k:'lights'},
- {id:'glpictat',name:'Glob pictat cu motive populare',lvl:3,k:'painted',x:200,y:392},
- {id:'ghirlanda',name:'Ghirlandă de mărgele',lvl:3,k:'garland'},
- {id:'steaua',name:'Steaua din vârf',lvl:3,k:'star',x:200,y:38}];
+ {id:'nuca',name:'Fulg de nea de cristal',lvl:1,x:170,y:140,h:52},
+ {id:'clopotel',name:'Clopoțel cu vâsc',lvl:1,x:236,y:188,h:57},
+ {id:'con',name:'Con de brad cu fundă',lvl:1,x:150,y:255,h:60},
+ {id:'turta',name:'Căsuță din turtă dulce',lvl:1,x:258,y:270,h:57},
+ {id:'glrosu',name:'Glob roșu de catifea',lvl:2,x:196,y:220,h:60},
+ {id:'glalbastru',name:'Țurțure de cristal',lvl:2,x:118,y:335,h:83},
+ {id:'glverde',name:'Glob smarald cu perlă',lvl:2,x:282,y:345,h:73},
+ {id:'glauriu',name:'Glob-lacrimă cu franjuri aurii',lvl:2,x:208,y:305,h:81},
+ {id:'beculete',name:'Înger de porțelan',lvl:3,x:160,y:398,h:78},
+ {id:'glpictat',name:'Glob auriu cu pietre prețioase',lvl:3,x:248,y:402,h:75},
+ {id:'ghirlanda',name:'Spărgătorul de nuci',lvl:3,x:312,y:418,h:91},
+ {id:'steaua',name:'Steaua din vârf',lvl:3,x:200,y:30,h:100}];
 function tier(i,y0,y1,w){const n=6,sp=2*w/n;let p=`M200 ${y0}L${200-w} ${y1}`,e=`M${200-w} ${y1}`;for(let j=0;j<n;j++){const x=200-w+sp*(j+1),seg=`Q${(x-sp/2).toFixed(1)} ${y1+13} ${x.toFixed(1)} ${y1}`;p+=seg;e+=seg}
  let nd='';for(let k=0;k<9;k++){const y=y1-12-((k*17+i*7)%Math.max(20,(y1-y0-40))),hw=w*(y-y0)/(y1-y0)*.8,x=200+(((k*37+i*13)%100)/50-1)*hw,dr=x<200?-1:1;nd+=`<path d="M${x.toFixed(1)} ${y}l${dr*13} 9" stroke="#6cc58e" stroke-width="2" stroke-linecap="round" opacity=".45"/>`}
  return `<path d="${p}Z" fill="url(#gTree)"/><path d="M200 ${y0}L${200+w} ${y1}L200 ${y1+8}z" fill="#04200f" opacity=".25"/>${nd}<path d="${e}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>`}
@@ -371,9 +372,9 @@ const DISH={
  julfa:()=>`<ellipse cy="16" rx="44" ry="13" fill="#c9d3e2"/><ellipse cy="13" rx="44" ry="13" fill="#fff" stroke="#b3262b" stroke-width="2"/>${[8,3,-2,-7,-12].map((y,i)=>`<ellipse cy="${y}" rx="${32-i}" ry="9" fill="${i%2?'#e8c98a':'#d9b26a'}" stroke="#a8742a"/>`).join('')}<ellipse cy="-14" rx="26" ry="7" fill="#5a3214"/><path d="M-20-12q2 10-2 14M4-10q2 9-1 12M18-12q2 8 0 11" stroke="#5a3214" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-16" r="1.4" fill="#d9b26a"/><circle cx="8" cy="-15" r="1.4" fill="#d9b26a"/>`,
  colac:()=>{const L=[];for(let k=0;k<16;k++){const a=k*Math.PI/8,x=33*Math.cos(a),y=17*Math.sin(a);L.push({y,s:`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="12" ry="8" transform="rotate(${(k*22.5+60).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#gBread)" stroke="#7a3e10" stroke-width=".9"/>`})}L.sort((a,b)=>a.y-b.y);return `<rect x="-52" y="8" width="104" height="18" rx="2" fill="url(#pEmbW)"/><path d="M-52 8h104M-52 26h104" stroke="#b3262b" stroke-width="2"/>${L.filter(l=>l.y<0).map(l=>l.s).join('')}<rect x="-3" y="-30" width="6" height="26" rx="1.5" fill="#fff6dd" stroke="#d6c39a"/><ellipse cy="-35" rx="3.2" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/>${L.filter(l=>l.y>=0).map(l=>l.s).join('')}`}};
 const TABLE=[
- {id:'nuci',name:'Bol cu nuci',lvl:1},{id:'mere',name:'Mere coapte',lvl:1},{id:'uzvar',name:'Ulcior cu uzvar',lvl:1},{id:'covrigi',name:'Covrigi cu susan',lvl:1},
- {id:'placinta',name:'Plăcinte cu varză',lvl:2},{id:'sarmale',name:'Oală cu sarmale',lvl:2},{id:'racituri',name:'Răcituri',lvl:2},{id:'parjoale',name:'Pârjoale moldovenești',lvl:2},
- {id:'cozonac',name:'Cozonac cu nucă',lvl:3},{id:'colac',name:'Colacul de Crăciun',lvl:3},{id:'friptura',name:'Friptură la cuptor',lvl:3},{id:'julfa',name:'Turte de Ajun (julfa)',lvl:3}];
+ {id:'turtad',name:'Turtă dulce glazurată',lvl:1},{id:'mere',name:'Mere coapte',lvl:1},{id:'colacei',name:'Colăcei cu nucă',lvl:1},{id:'salata',name:'Salată de boeuf',lvl:1},
+ {id:'placinta',name:'Plăcintă cu vișine',lvl:2},{id:'racituri',name:'Răcituri',lvl:2},{id:'alivanca',name:'Alivancă',lvl:2},{id:'rulada',name:'Ruladă cu nucă și mac',lvl:2},
+ {id:'sarmale',name:'Sarmale la cuptor',lvl:3},{id:'friptura',name:'Friptură la cuptor',lvl:3},{id:'cozonac',name:'Cozonac împletit',lvl:3},{id:'colac',name:'Colacul de Crăciun',lvl:3}];
 
 const iconTable=t=>`<svg viewBox="-52 -46 104 84">${DISH[t.id]()}</svg>`;
 
@@ -391,35 +392,38 @@ const GIFTS=[
  {id:'sal',name:'Șal brodat',for:'mama',lvl:3,c:'#9b1b1e',r:'#f3cb6b',e:1},
  {id:'ie',name:'Ie cusută cu motive populare',for:'bunica',lvl:3,c:'#fbf5ea',r:'#b3262b',e:1},
  {id:'vaza',name:'Vază pictată de mână',for:'nașa',lvl:3,c:'#1f3f8a',r:'#f3cb6b',e:1},
- {id:'felinar',name:'Felinar sculptat în lemn',for:'vecinul Ion',lvl:3,c:'#5a3214',r:'#f3cb6b',e:1}];
+ {id:'felinar',name:'Castel de porțelan',for:'vecinul Ion',lvl:3,c:'#5a3214',r:'#f3cb6b',e:1}];
 const GS={1:[44,38],2:[56,50],3:[72,62]};
 
 const iconGift=g=>{const[w,h]=GS[g.lvl];return `<svg viewBox="-46 -86 92 92">${box(w,h,g.c,g.r,g.e)}</svg>`};
 
 /* colinda */
 const HOUSES=[
- {id:'c1',name:'Casa vecinului',gift:'5 nuci și un măr',lvl:1,w:'#f4efe6',r:'#8e2a1c'},
- {id:'c2',name:'Casa nașilor',gift:'un covrig și bomboane',lvl:1,w:'#dfeaf7',r:'#5a4630'},
- {id:'c7',name:'Casa morarului',gift:'doi covrigi calzi',lvl:1,w:'#f7e9d2',r:'#5a4630'},
- {id:'c8',name:'Casa fierarului',gift:'trei mere roșii',lvl:1,w:'#f4efe6',r:'#8e2a1c'},
- {id:'c3',name:'Casa prietenului',gift:'un colăcel împletit',lvl:2,w:'#f4efe6',r:'#5a4630'},
- {id:'c4',name:'Casa doamnei învățătoare',gift:'o turtă dulce',lvl:2,w:'#f7e9d2',r:'#8e2a1c'},
- {id:'c9',name:'Casa preotului',gift:'un colac și o lumânare',lvl:2,w:'#dfeaf7',r:'#8e2a1c'},
- {id:'c10',name:'Casa primarului',gift:'o pungă cu bomboane',lvl:2,w:'#f4efe6',r:'#5a4630'},
- {id:'c5',name:'Casa de la marginea satului',gift:'o pungă cu nuci și mere',lvl:3,w:'#dfeaf7',r:'#8e2a1c'},
- {id:'c11',name:'Casa de lângă biserică',gift:'nuci și un colăcel',lvl:3,w:'#f7e9d2',r:'#5a4630'},
- {id:'c12',name:'Casa de pe deal',gift:'o oală cu miere',lvl:3,w:'#dfeaf7',r:'#5a4630'},
- {id:'c6',name:'Casa bunicilor',gift:'un colac mare de Crăciun',lvl:3,w:'#f4efe6',r:'#5a4630'}];
+ {id:'c1',name:'Casa vecinului',gift:'clopoței cu fundă',lvl:1},
+ {id:'c2',name:'Casa nașilor',gift:'patine de gheață',lvl:1},
+ {id:'c7',name:'Casa morarului',gift:'un felinar de iarnă',lvl:1},
+ {id:'c8',name:'Casa fierarului',gift:'o căprioară aurie',lvl:1},
+ {id:'c3',name:'Casa prietenului',gift:'spărgătorul de nuci',lvl:2},
+ {id:'c4',name:'Casa doamnei învățătoare',gift:'un glob cu zăpadă',lvl:2},
+ {id:'c9',name:'Casa preotului',gift:'o căsuță sub zăpadă',lvl:2},
+ {id:'c10',name:'Casa primarului',gift:'un căluț-balansoar',lvl:2},
+ {id:'c5',name:'Casa de la marginea satului',gift:'sania lui Moș Crăciun',lvl:3},
+ {id:'c11',name:'Casa de lângă biserică',gift:'un trenuleț cu aburi',lvl:3},
+ {id:'c12',name:'Casa de pe deal',gift:'un carusel muzical',lvl:3},
+ {id:'c6',name:'Casa bunicilor',gift:'Steaua colindătorilor',lvl:3}];
 function house(x,v,h){return `${v?`<circle cx="${x}" cy="200" r="46" fill="url(#gGlow)" opacity=".45"/><path d="M${x+28} 140q-8-12 4-22q8-10-2-20" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`:''}<rect x="${x+20}" y="132" width="10" height="24" fill="#7a3e12"/><rect x="${x-38}" y="170" width="76" height="60" fill="${h.w}"/><path d="M${x-38} 220h76" stroke="#2457a8" stroke-width="3"/><path d="M${x-48} 173L${x} 128L${x+48} 173z" fill="${h.r}"/><path d="M${x-48} 173L${x} 128L${x+48} 173" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/>${[-24,10].map(dx=>`<rect x="${x+dx}" y="182" width="14" height="17" fill="${v?'#ffd56a':'#26324f'}" stroke="#2457a8" stroke-width="3"/><path d="M${x+dx+7} 182v17M${x+dx} 190.5h14" stroke="#2457a8" stroke-width="1.5"/>`).join('')}<rect x="${x-6}" y="203" width="12" height="27" fill="#6b3a17" stroke="#2457a8" stroke-width="2"/>${v?`<path transform="translate(${x} 110)" d="${star8(11,5)}" fill="url(#gGold)" filter="url(#fGlow)"/>`:''}`}
 const HX=[55,153,251,349,447,545];
 
 const iconHouse=h=>`<svg viewBox="-52 100 104 134">${house(0,true,h)}</svg>`;
 
+const IA={"nuca": 0.69, "clopotel": 0.603, "con": 0.563, "turta": 0.699, "glrosu": 0.67, "glalbastru": 0.245, "glverde": 0.546, "glauriu": 0.486, "beculete": 0.687, "glpictat": 0.619, "ghirlanda": 0.294, "steaua": 0.81, "turtad": 1.534, "mere": 1.477, "colacei": 1.387, "salata": 1.573, "placinta": 1.524, "racituri": 1.534, "alivanca": 1.519, "rulada": 1.459, "sarmale": 1.503, "friptura": 1.599, "cozonac": 1.511, "colac": 1.351, "felicitare": 1.242, "carte": 1.069, "manusi": 0.966, "bomboane": 1.123, "caciula": 1.072, "sanie": 0.862, "papusa": 0.931, "creioane": 1.28, "sal": 1.017, "ie": 0.933, "vaza": 0.801, "felinar": 0.54, "c1": 1.065, "c2": 0.862, "c7": 0.481, "c8": 0.741, "c3": 0.319, "c4": 0.73, "c9": 1.101, "c10": 1.179, "c5": 1.392, "c11": 1.401, "c12": 0.885, "c6": 0.573};
+const iconImg=i=>`<img src="img/c/${i.id}.webp" alt="" loading="lazy">`;
+const imgS=(id,cx,cy,hh)=>{const w=hh*(IA[id]||1);return `<image href="img/c/${id}.webp" x="${(cx-w/2).toFixed(1)}" y="${(cy-hh/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hh}"/>`};
 const MS={
- tree:{t:'Împodobim bradul',desc:'Alege o decorațiune și plătește-o cu un exercițiu. Steaua din vârf și globul pictat sunt cele mai prețioase.',items:TREE,scene:sceneTree,icon:iconTree,place:'a fost agățat în brad',sub:null},
- table:{t:'Masa de Crăciun',desc:'Pregătește bucatele tradiționale. Colacul și cozonacul cer cele mai multe cunoștințe.',items:TABLE,scene:sceneTable,icon:iconTable,place:'a fost pus pe masă',sub:null},
- gifts:{t:'Cadouri pentru cei dragi',desc:'Cumpără câte un cadou pentru fiecare om drag. Prețul fiecărui cadou este un exercițiu.',items:GIFTS,scene:sceneGifts,icon:iconGift,place:'a fost împachetat',sub:g=>'pentru '+g.for},
- carols:{t:'Umblăm cu colinda',desc:'Mergi cu Steaua prin sat. Gazda deschide ușa doar dacă rezolvi exercițiul.',items:HOUSES,scene:sceneCarols,icon:iconHouse,place:'v-a primit cu colindul',sub:h=>`Casa nr. ${HOUSES.indexOf(h)+1} · darul gazdei: ${h.gift}`}};
+ tree:{t:'Împodobim bradul',desc:'Alege o decorațiune și plătește-o cu un exercițiu. Steaua din vârf și globul pictat sunt cele mai prețioase.',items:TREE,scene:sceneTree,icon:iconImg,place:'a fost agățat în brad',sub:null},
+ table:{t:'Masa de Crăciun',desc:'Pregătește bucatele tradiționale. Colacul și cozonacul cer cele mai multe cunoștințe.',items:TABLE,scene:sceneTable,icon:iconImg,place:'a fost pus pe masă',sub:null},
+ gifts:{t:'Cadouri pentru cei dragi',desc:'Cumpără câte un cadou pentru fiecare om drag. Prețul fiecărui cadou este un exercițiu.',items:GIFTS,scene:sceneGifts,icon:iconImg,place:'a fost împachetat',sub:g=>'pentru '+g.for},
+ carols:{t:'Umblăm cu colinda',desc:'Mergi cu Steaua prin sat. Gazda deschide ușa doar dacă rezolvi exercițiul.',items:HOUSES,scene:sceneCarols,icon:iconImg,place:'v-a primit cu colindul',sub:h=>`Casa nr. ${HOUSES.indexOf(h)+1} · darul gazdei: ${h.gift}`}};
 const MK=Object.keys(MS);
 const LV={1:'ușor',2:'mediu',3:'provocare'};
 
@@ -569,19 +573,17 @@ function getEx(l,m){const gr=S.grade||5,G=GR[gr];let tp=(C.tp[gr]||[]).filter(t=
 /* ---------- scene cu fotografii (img/) ---------- */
 const PH=(f,a)=>`<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${a}"><image href="img/${f}" width="960" height="540" preserveAspectRatio="xMidYMid slice"/>`;
 function sceneTree(d,o={}){const P=o.pos||S.pos||{};let s=PH('brad.jpg','Bradul de Crăciun în salon')+`<g id="treeG" transform="translate(420 15)">`;
- if(d.beculete)s+=`<g class="${o.pop==='beculete'?'pop':''}">${lights()}</g>`;
- if(d.ghirlanda)s+=`<g class="${o.pop==='ghirlanda'?'pop':''}">${garland()}</g>`;
- TREE.forEach(t=>{if(t.x===undefined)return;const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`});
+ TREE.forEach(t=>{const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}" filter="url(#fSh)">${imgS(t.id,0,0,t.h)}</g></g>`;else if(o.slots)s+=`<circle cx="${t.x}" cy="${t.y}" r="${Math.round(t.h*.32)}" fill="rgba(0,0,0,.28)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`});
  s+=`</g>`;const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
- gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790,620,420,830,700][i],y=[505,505,522,522,526,528,510,510,534,524,524,535][i];s+=`<g transform="translate(${x} ${y}) scale(.6)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
+ gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790,620,420,830,700][i],y=[505,505,522,522,526,528,510,510,534,524,524,535][i];s+=`<g filter="url(#fSh)">${imgS(g.id,x,y-14,34)}</g>`});
  return s+'</svg>'}
-const TPOS={placinta:[230,392],sarmale:[372,392],covrigi:[512,392],cozonac:[652,394],uzvar:[790,380],racituri:[170,452],parjoale:[310,452],colac:[450,452],friptura:[590,452],julfa:[730,452],nuci:[315,496],mere:[575,496]};
+const TPOS={turtad:[230,392],rulada:[372,392],alivanca:[512,394],cozonac:[652,392],salata:[790,394],racituri:[170,452],sarmale:[310,452],colac:[450,450],friptura:[590,452],placinta:[730,452],colacei:[315,498],mere:[575,498]};
 function sceneTable(d,o={}){let s=PH('masa.jpg','Masa de Crăciun');
- TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(.86)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+14}" rx="42" ry="12" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
+ TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g><ellipse cx="${x}" cy="${y+24}" rx="50" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}" filter="url(#fSh)">${imgS(t.id,x,y,64)}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+14}" rx="42" ry="12" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
  return s+'</svg>'}
 const GPOS=[[540,450],[610,450],[680,450],[750,450],[500,494],[590,494],[680,494],[770,494],[470,540],[580,540],[690,540],[800,540]];
 function sceneGifts(d,o={}){let s=PH('cadouri.jpg','Magazinul de cadouri');
- GIFTS.forEach((g,i)=>{const[w,h]=GS[g.lvl],[x,y]=GPOS[i];if(d[g.id])s+=`<g transform="translate(${x} ${y}) scale(.86)"><g class="${o.pop===g.id?'pop':''}">${box(w,h,g.c,g.r,g.e)}</g></g>`;else if(o.slots)s+=`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="4 4"/>`});
+ GIFTS.forEach((g,i)=>{const[x,y]=GPOS[i],hh=[0,56,64,76][g.lvl];if(d[g.id])s+=`<g class="${o.pop===g.id?'pop':''}" filter="url(#fSh)">${imgS(g.id,x,y-hh/2,hh)}</g>`;else if(o.slots)s+=`<rect x="${x-26}" y="${y-hh}" width="52" height="${hh}" rx="6" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="4 4"/>`});
  return s+'</svg>'}
 const HPOS=[[205,345],[262,318],[322,312],[380,292],[468,305],[522,322],[598,305],[715,305],[795,318],[852,340],[930,325],[838,262]];
 function sceneCarols(d,o={}){let s=PH('colinda.jpg','Satul noaptea');
