@@ -353,12 +353,7 @@ const TABLE=[
  {id:'nuci',name:'Bol cu nuci',lvl:1,x:112,y:272},{id:'mere',name:'Mere coapte',lvl:1,x:400,y:274},{id:'uzvar',name:'Ulcior cu uzvar',lvl:1,x:520,y:148},
  {id:'placinta',name:'Plăcinte cu varză',lvl:2,x:212,y:150},{id:'sarmale',name:'Oală cu sarmale',lvl:2,x:92,y:150},{id:'racituri',name:'Răcituri',lvl:2,x:210,y:272},
  {id:'cozonac',name:'Cozonac cu nucă',lvl:3,x:390,y:150},{id:'colac',name:'Colacul de Crăciun',lvl:3,x:300,y:208}];
-function sceneTable(d,o={}){
- let s=`<svg viewBox="0 0 600 340" role="img" aria-label="Masa de Crăciun"><rect width="600" height="340" fill="url(#gWall)"/><rect y="0" width="600" height="22" fill="url(#pEmbW)" opacity=".9"/>`;
- s+=`<path d="M30 96H570L600 330H0z" fill="url(#gTable)"/><path d="M44 104H556L584 316H16z" fill="#fbf5ea"/><path d="M16 296H584V316H16z" fill="url(#pEmbW)"/><path d="M16 296H584" stroke="#b3262b" stroke-width="2"/>`;
- s+=`<g transform="translate(520 280)"><rect x="-5" y="-30" width="10" height="34" rx="2" fill="#fff6dd" stroke="#d6c39a"/><ellipse cy="-36" rx="4" ry="8" fill="#ffcc4d" filter="url(#fGlow)"/><circle cy="-34" r="26" fill="url(#gGlow)" opacity=".5"/><path d="M-30 6q30-14 60 0" stroke="#2f7a4c" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="-14" cy="0" r="3.5" fill="#c42b2b"/><circle cx="12" cy="-1" r="3.5" fill="#c42b2b"/></g>`;
- TABLE.forEach(t=>{if(d[t.id])s+=`<g transform="translate(${t.x} ${t.y})"><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${t.x}" cy="${t.y+12}" rx="40" ry="13" fill="none" stroke="#c9a56a" stroke-width="1.6" stroke-dasharray="4 4"/>`});
- return s+'</svg>'}
+
 const iconTable=t=>`<svg viewBox="-52 -46 104 84">${DISH[t.id]()}</svg>`;
 
 /* cadouri */
@@ -373,13 +368,7 @@ const GIFTS=[
  {id:'sal',name:'Șal brodat',for:'mama',lvl:3,c:'#9b1b1e',r:'#f3cb6b',e:1,x:365},
  {id:'ie',name:'Ie cusută cu motive populare',for:'bunica',lvl:3,c:'#fbf5ea',r:'#b3262b',e:1,x:275}];
 const GS={1:[44,38],2:[56,50],3:[72,62]};
-function sceneGifts(d,o={}){
- let s=`<svg viewBox="0 -18 600 338" role="img" aria-label="Cadourile"><rect y="-18" width="600" height="338" fill="url(#gSky)"/>`;
- for(let i=0;i<40;i++)s+=`<circle cx="${(i*149)%600}" cy="${(i*67)%150}" r="${i%5?1:1.8}" fill="#fff" opacity="${.5+(i%3)*.2}"/>`;
- s+=`<path d="M0 200Q150 160 300 190T600 180V320H0z" fill="#dfe8f5"/><path d="M0 240Q200 215 400 238T600 230V320H0z" fill="#f7f9fd"/>`;
- s+=`<g opacity=".9"><path d="M470 196l22-50 22 50z" fill="#1f5a3c"/><path d="M476 176l16-40 16 40z" fill="#2c7a50"/><path d="M60 192l18-42 18 42z" fill="#1f5a3c"/></g>`;
- GIFTS.forEach(g=>{const[w,h]=GS[g.lvl];const y=262;if(d[g.id])s+=`<g transform="translate(${g.x} ${y})"><g class="${o.pop===g.id?'pop':''}">${box(w,h,g.c,g.r,g.e)}</g><text y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#2b1a14" font-family="Nunito">${g.for}</text></g>`;else if(o.slots)s+=`<rect x="${g.x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="none" stroke="#8aa0c4" stroke-width="1.6" stroke-dasharray="4 4"/>`});
- return s+'</svg>'}
+
 const iconGift=g=>{const[w,h]=GS[g.lvl];return `<svg viewBox="-46 -86 92 92">${box(w,h,g.c,g.r,g.e)}</svg>`};
 
 /* colinda */
@@ -392,20 +381,14 @@ const HOUSES=[
  {id:'c6',name:'Casa bunicilor',gift:'un colac mare de Crăciun',lvl:3,w:'#f4efe6',r:'#5a4630'}];
 function house(x,v,h){return `${v?`<circle cx="${x}" cy="200" r="46" fill="url(#gGlow)" opacity=".45"/><path d="M${x+28} 140q-8-12 4-22q8-10-2-20" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`:''}<rect x="${x+20}" y="132" width="10" height="24" fill="#7a3e12"/><rect x="${x-38}" y="170" width="76" height="60" fill="${h.w}"/><path d="M${x-38} 220h76" stroke="#2457a8" stroke-width="3"/><path d="M${x-48} 173L${x} 128L${x+48} 173z" fill="${h.r}"/><path d="M${x-48} 173L${x} 128L${x+48} 173" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/>${[-24,10].map(dx=>`<rect x="${x+dx}" y="182" width="14" height="17" fill="${v?'#ffd56a':'#26324f'}" stroke="#2457a8" stroke-width="3"/><path d="M${x+dx+7} 182v17M${x+dx} 190.5h14" stroke="#2457a8" stroke-width="1.5"/>`).join('')}<rect x="${x-6}" y="203" width="12" height="27" fill="#6b3a17" stroke="#2457a8" stroke-width="2"/>${v?`<path transform="translate(${x} 110)" d="${star8(11,5)}" fill="url(#gGold)" filter="url(#fGlow)"/>`:''}`}
 const HX=[55,153,251,349,447,545];
-function sceneCarols(d,o={}){
- let s=`<svg viewBox="0 -38 600 338" role="img" aria-label="Satul cu colindători"><rect y="-38" width="600" height="338" fill="url(#gSky)"/><circle cx="520" cy="56" r="26" fill="#fff6d8"/><circle cx="520" cy="56" r="60" fill="url(#gGlow)" opacity=".4"/>`;
- for(let i=0;i<46;i++)s+=`<circle cx="${(i*131)%600}" cy="${(i*53)%110}" r="${i%6?1:1.8}" fill="#fff" opacity="${.45+(i%3)*.2}"/>`;
- s+=`<path d="M0 226Q300 214 600 226V300H0z" fill="#f4f7fc"/>`;
- HOUSES.forEach((h,i)=>{const v=!!d[h.id];s+=`<g class="${o.pop===h.id?'pop':''}" opacity="${v||o.slots===undefined||v?1:(o.slots?.55:1)}">${house(HX[i],v,h)}</g>`});
- s+=`<path d="M0 238Q300 228 600 240V300H0z" fill="#fff"/><path d="M0 262h600" stroke="#7a3e12" stroke-width="3" stroke-dasharray="2 10"/>`;
- return s+'</svg>'}
+
 const iconHouse=h=>`<svg viewBox="-52 100 104 134">${house(0,true,h)}</svg>`;
 
 const MS={
  tree:{t:'Împodobim bradul',desc:'Alege o decorațiune și plătește-o cu un exercițiu. Steaua din vârf și globul pictat sunt cele mai prețioase.',items:TREE,scene:sceneTree,icon:iconTree,place:'a fost agățat în brad',sub:null},
  table:{t:'Masa de Crăciun',desc:'Pregătește bucatele tradiționale. Colacul și cozonacul cer cele mai multe cunoștințe.',items:TABLE,scene:sceneTable,icon:iconTable,place:'a fost pus pe masă',sub:null},
  gifts:{t:'Cadouri pentru cei dragi',desc:'Cumpără câte un cadou pentru fiecare om drag. Prețul fiecărui cadou este un exercițiu.',items:GIFTS,scene:sceneGifts,icon:iconGift,place:'a fost împachetat',sub:g=>'pentru '+g.for},
- carols:{t:'Umblăm cu colinda',desc:'Mergi cu Steaua prin sat. Gazda deschide ușa doar dacă rezolvi exercițiul.',items:HOUSES,scene:sceneCarols,icon:iconHouse,place:'v-a primit cu colindul',sub:h=>'Darul gazdei: '+h.gift}};
+ carols:{t:'Umblăm cu colinda',desc:'Mergi cu Steaua prin sat. Gazda deschide ușa doar dacă rezolvi exercițiul.',items:HOUSES,scene:sceneCarols,icon:iconHouse,place:'v-a primit cu colindul',sub:h=>`Casa nr. ${HOUSES.indexOf(h)+1} · darul gazdei: ${h.gift}`}};
 const MK=Object.keys(MS);
 const LV={1:'ușor',2:'mediu',3:'provocare'};
 
@@ -550,24 +533,29 @@ let lastTp='';
 function getEx(l,m){const gr=S.grade||5,G=GR[gr];let tp=(C.tp[gr]||[]).filter(t=>G[t]);if(!tp.length)tp=Object.keys(G);if(!S.seen)S.seen=[];const ord=[l,l-1,l+1,l-2,l+2].filter(x=>x>=1&&x<=3);for(const L of ord){let av=tp.filter(t=>G[t][L]);if(!av.length)continue;const av2=av.filter(t=>t!==lastTp);if(av2.length)av=av2;let e,t;for(let i=0;i<60;i++){t=pick(av);e=G[t][L](m);if(!S.seen.includes(e.q))break}lastTp=t;S.seen.push(e.q);if(S.seen.length>400)S.seen=S.seen.slice(-400);save();return Object.assign(e,{tp:t})}}
 
 /* ---------- scena bradului: camera bunicilor (16:9), podoabe mutabile ---------- */
-function sceneTree(d,o={}){
- const P=o.pos||S.pos||{},Y0=[40,105,170,240,310],Y1=[150,215,285,355,430],W=[62,92,122,152,185];
- let s=`<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bradul de Crăciun în casa bunicilor"><defs><linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10221d"/><stop offset="1" stop-color="#0a1411"/></linearGradient><radialGradient id="gFire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>`;
- s+=`<rect width="960" height="540" fill="url(#gRoom)"/><rect width="960" height="430" fill="url(#pEmb)" opacity=".06"/><rect y="30" width="960" height="16" fill="url(#pEmbW)" opacity=".55"/>`;
- s+=`<g><rect x="70" y="100" width="170" height="210" rx="6" fill="url(#gSky)"/>${Array.from({length:22},(_,i)=>`<circle cx="${80+(i*53)%150}" cy="${110+(i*37)%180}" r="${i%4?1.4:2.2}" fill="#fff" opacity=".8"/>`).join('')}<circle cx="200" cy="140" r="16" fill="#fff6d8"/><path d="M70 270q85-26 170 0v40H70z" fill="#e8eef8"/><path d="M155 100v210M70 205h170" stroke="#5a3214" stroke-width="7"/><rect x="66" y="96" width="178" height="218" rx="8" fill="none" stroke="#6b3f1c" stroke-width="10"/><rect x="58" y="310" width="194" height="12" rx="3" fill="#7a4a22"/></g>`;
- s+=`<g><rect x="720" y="230" width="190" height="200" fill="#3a2a22"/><rect x="706" y="214" width="218" height="22" rx="4" fill="#5a4032"/><rect x="752" y="300" width="126" height="130" rx="60" ry="60" fill="#120806"/><ellipse cx="815" cy="395" rx="80" ry="60" fill="url(#gFire)" class="bl"/><path d="M790 425q8-40 25-55q-5 25 12 30q2-22 14-36q12 30 2 61z" fill="#ff9b3d"/><path d="M800 425q6-24 18-32q0 18 12 20q4-12 10-18q6 18 0 30z" fill="#ffe08a"/><rect x="780" y="418" width="70" height="10" rx="3" fill="#6b3f1c"/><path d="M730 230v-10M900 230v-10" stroke="#d9a441" stroke-width="3"/><g transform="translate(760 205)"><rect x="-4" y="-22" width="8" height="22" rx="2" fill="#fff6dd"/><ellipse cy="-27" rx="3.5" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/></g><g transform="translate(870 205)"><rect x="-4" y="-22" width="8" height="22" rx="2" fill="#fff6dd"/><ellipse cy="-27" rx="3.5" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/></g></g>`;
- s+=`<path d="M0 430H960V540H0z" fill="#2a170e"/>${Array.from({length:12},(_,i)=>`<path d="M${i*84} 430l-30 110" stroke="#1c0f08" stroke-width="2"/>`).join('')}<ellipse cx="480" cy="488" rx="250" ry="34" fill="#7c1622"/><ellipse cx="480" cy="488" rx="232" ry="27" fill="none" stroke="#f4ce74" stroke-width="2" stroke-dasharray="6 6"/>`;
- s+=`<circle cx="480" cy="260" r="300" fill="url(#gGlow)" opacity=".18"/><g id="treeG" transform="translate(280 6)">`;
- s+=`<rect x="186" y="420" width="28" height="34" fill="url(#gTrunk)"/><path d="M146 444H254L242 486H158z" fill="url(#gWood)"/><rect x="150" y="455" width="100" height="15" fill="url(#pEmbW)"/><path d="M146 444H254" stroke="#d9a441" stroke-width="3"/>`;
- for(let i=4;i>=0;i--)s+=tier(i,Y0[i],Y1[i],W[i]);
+
+
+/* ---------- scene cu fotografii (img/) ---------- */
+const PH=(f,a)=>`<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${a}"><image href="img/${f}" width="960" height="540" preserveAspectRatio="xMidYMid slice"/>`;
+function sceneTree(d,o={}){const P=o.pos||S.pos||{};let s=PH('brad.jpg','Bradul de Crăciun în salon')+`<g id="treeG" transform="translate(420 15)">`;
  if(d.beculete)s+=`<g class="${o.pop==='beculete'?'pop':''}">${lights()}</g>`;
  if(d.ghirlanda)s+=`<g class="${o.pop==='ghirlanda'?'pop':''}">${garland()}</g>`;
- TREE.forEach(t=>{if(t.x===undefined)return;const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="none" stroke="#f3d27a" stroke-dasharray="3 3" opacity=".7"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="none" stroke="#f3d27a" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"/>`});
- s+=`</g>`;
- const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
- gd.slice(0,8).forEach((g,i)=>{const x=[372,600,330,640,410,560,290,690][i],y=[500,500,516,516,520,522,500,500][i];s+=`<g transform="translate(${x} ${y}) scale(.55)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
+ TREE.forEach(t=>{if(t.x===undefined)return;const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`});
+ s+=`</g>`;const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
+ gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790][i],y=[505,505,522,522,526,528,510,510][i];s+=`<g transform="translate(${x} ${y}) scale(.6)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
  return s+'</svg>'}
-
+const TPOS={placinta:[220,440],sarmale:[450,440],cozonac:[690,445],uzvar:[880,415],racituri:[110,505],nuci:[330,508],colac:[560,500],mere:[790,505]};
+function sceneTable(d,o={}){let s=PH('masa.jpg','Masa de Crăciun');
+ TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(1.15)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+16}" rx="48" ry="14" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
+ return s+'</svg>'}
+const GPOS=[[520,468],[600,468],[680,468],[760,468],[470,530],[570,530],[670,530],[770,530]];
+function sceneGifts(d,o={}){let s=PH('cadouri.jpg','Magazinul de cadouri');
+ GIFTS.forEach((g,i)=>{const[w,h]=GS[g.lvl],[x,y]=GPOS[i];if(d[g.id])s+=`<g transform="translate(${x} ${y}) scale(1.05)"><g class="${o.pop===g.id?'pop':''}">${box(w,h,g.c,g.r,g.e)}</g></g>`;else if(o.slots)s+=`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="4 4"/>`});
+ return s+'</svg>'}
+const HPOS=[[210,330],[268,300],[520,305],[598,292],[715,300],[848,335]];
+function sceneCarols(d,o={}){let s=PH('colinda.jpg','Satul noaptea');
+ HOUSES.forEach((h,i)=>{const[x,y]=HPOS[i];if(d[h.id])s+=`<g class="${o.pop===h.id?'pop':''}"><circle cx="${x}" cy="${y+14}" r="38" fill="url(#gGlow)" opacity=".75"/><path transform="translate(${x} ${y-24})" d="${star8(15,6.5)}" fill="url(#gGold)" stroke="#8a5e14" filter="url(#fGlow)"/></g>`;else if(o.slots)s+=`<g><circle cx="${x}" cy="${y-24}" r="14" fill="rgba(0,0,0,.45)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/><text x="${x}" y="${y-19}" text-anchor="middle" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" fill="#f4ce74">${i+1}</text></g>`});
+ return s+'</svg>'}
 /* ---------- capitolele ---------- */
 const CHM={tree:{lab:'Capitolul I',nar:'În casa bunicilor, lângă sobă, bradul așteaptă podoabele. Fiecare podoabă se câștigă cu un exercițiu, iar apoi o poți muta cu mouse-ul sau cu degetul pe ramuri.'},
  table:{lab:'Capitolul II',nar:'Pe masa acoperită cu ștergar se așază bucatele tradiționale. Rezolvă exercițiile ca să pregătești masa de Crăciun.'},
@@ -643,7 +631,7 @@ function fanfare(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>c
 function boom(){if(!mus||!ensAC())return;const b=AC.createBuffer(1,AC.sampleRate*.2|0,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.3);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=540;g.gain.value=.08;s.connect(f).connect(g).connect(AC.destination);s.start()}
 
 /* ---------- fundalul eroului ---------- */
-$('#heroBg').innerHTML=sceneCarols(Object.fromEntries(HOUSES.map(h=>[h.id,1]))).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" aria-hidden="true" ');
+$('#heroBg').innerHTML='<img src="img/targ.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">';
 
 /* ---------- fereastra exercițiului ---------- */
 function openEx(k,id){const it=MS[k].items.find(i=>i.id===id);cur={k,it,ex:getEx(it.lvl,k),tries:0,clean:true,locked:false};$('#exI').innerHTML=MS[k].icon(it);$('#exT').textContent=it.name;$('#exP').textContent=`Prețul: ${'★'.repeat(it.lvl)} · nivel ${LV[it.lvl]}`;drawEx();$('#mEx').classList.add('on');setTimeout(()=>{const f=$('#exA input');if(f)f.focus()},50)}
