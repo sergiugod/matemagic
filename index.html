@@ -3,35 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pregătiri de sărbători cu fracții</title>
-<meta name="claude:search" content="Aplicație-joc de matematică pentru clasele V–VII (fracții ordinare, numere raționale, calcul algebric), în decor tradițional de sărbători de iarnă. Elevii îndeplinesc misiuni: împodobesc bradul, pregătesc masa de Crăciun, cumpără cadouri și umblă cu colinda, plătind fiecare obiect cu un exercițiu rezolvat; obiectele mai frumoase cer exerciții mai grele. La final apare pagina de progres cu tot ce s-a câștigat.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='26' y='3' width='12' height='9' rx='2' fill='%23d9a441'/%3E%3Ccircle cx='32' cy='38' r='24' fill='%23b3262b'/%3E%3Crect x='8' y='33' width='48' height='9' fill='%23fbf5ea'/%3E%3Cpath d='M20 33l4 4.5-4 4.5-4-4.5zM32 33l4 4.5-4 4.5-4-4.5zM44 33l4 4.5-4 4.5-4-4.5z' fill='%23b3262b'/%3E%3Cellipse cx='23' cy='26' rx='5' ry='7' fill='%23fff' opacity='.45'/%3E%3C/svg%3E">
+<title>Pregătiri de sărbători</title>
+<meta name="claude:search" content="Poveste interactivă de Crăciun cu matematică pentru clasele V–VII (fracții ordinare, numere raționale, calcul algebric), în stil festiv de noapte cu auriu. Elevii parcurg patru capitole — bradul, masa de Crăciun, târgul de cadouri, colinda prin sat — și câștigă comori rezolvând exerciții; la final apar progresul, vitrina comorilor și o diplomă.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='26' y='3' width='12' height='9' rx='2' fill='%23f4ce74'/%3E%3Ccircle cx='32' cy='38' r='24' fill='%237c1622'/%3E%3Crect x='8' y='33' width='48' height='9' fill='%23f4ce74'/%3E%3Cpath d='M20 33l4 4.5-4 4.5-4-4.5zM32 33l4 4.5-4 4.5-4-4.5zM44 33l4 4.5-4 4.5-4-4.5z' fill='%237c1622'/%3E%3Cellipse cx='23' cy='26' rx='5' ry='7' fill='%23fff' opacity='.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#7a161b,#3d0c10);--bg2:light-dark(#4a0a0e,#1c0406);--paper:light-dark(#fbf5ea,#2a1b18);--paper2:light-dark(#f4e6cc,#3b2620);--ink:light-dark(#2b1a14,#f4e9d8);--mut:light-dark(#6d5646,#cbb79d);--line:light-dark(#e2d2b6,#553a30);--red:#b3262b;--gold:#d9a441;--snow:#fff8ec}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--n1:#060c1b;--n2:#0c2126;--n3:#170e18;--bur:#7c1622;--gold:#f4ce74;--gold2:#d4a13e;--ink:#f7f1e3;--mut:#d6ccb6;--glass:rgba(10,18,32,.76);--gb:rgba(244,206,116,.35);--box:#050b16}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#b02a30 0,transparent 55%),linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;color:var(--snow);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.08;margin:0;font-weight:700}
-button{font:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.band{height:28px;background:var(--emb) repeat-x left center/auto 100%,#fbf5ea;border-block:3px solid var(--gold)}
-.view{display:none;padding:28px 0 40px}.view.on{display:block}
-.btn{font-weight:800;font-size:16px;border:0;border-radius:999px;padding:11px 22px;min-height:44px;background:linear-gradient(#d23a3f,#97191d);color:#fff;cursor:pointer;box-shadow:0 3px 0 #5e0d10,0 6px 14px #0004}
-.btn.gold{background:linear-gradient(#f3cb6b,#c48a26);color:#3a2200;box-shadow:0 3px 0 #7a5410,0 6px 14px #0004}
-.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
-.btn.sm{padding:8px 16px;min-height:40px;font-size:15px}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
-.panel{background:var(--paper);color:var(--ink);border-radius:20px;border:3px solid var(--gold);box-shadow:0 14px 36px #0006}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;line-height:1.15;font-weight:800}
-.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .25em}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,var(--n1),var(--n2) 48%,var(--n3));background-attachment:fixed;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+.cz{font-family:'Cinzel Decorative',Georgia,serif}.cg{font-family:'Cormorant Garamond',Georgia,serif}
+.gt{background:linear-gradient(180deg,#fff5d6,#f4ce74 48%,#d4a13e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(244,206,116,.25))}
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--gb);box-shadow:0 24px 60px -20px #000c,inset 0 1px 0 rgba(255,240,200,.16);border-radius:30px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 15px 'Plus Jakarta Sans',sans-serif;border:1px solid rgba(244,206,116,.4);border-radius:999px;padding:11px 22px;min-height:44px;cursor:pointer;color:#fdf6e7;background:linear-gradient(135deg,#9c1f2e,#7c1622 60%,#580d16);box-shadow:0 8px 24px -8px rgba(124,22,34,.7);text-decoration:none;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.gold{color:#161108;border-color:transparent;background:linear-gradient(135deg,#f4ce74,#d4a13e 55%,#b88228);box-shadow:0 10px 28px -8px rgba(212,161,62,.65),inset 0 1px 0 rgba(255,252,235,.75)}
+.btn.ghost{background:rgba(255,255,255,.05);box-shadow:none;color:var(--ink)}
+.btn.sm{padding:7px 15px;min-height:38px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.1;font-weight:800}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .28em .1em}.fr span+span{padding-top:.1em}
 .pop{animation:pop .8s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box;transform-origin:center}
 @keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 .bl{animation:bl 1.4s ease-in-out infinite alternate}@keyframes bl{from{opacity:.35}to{opacity:1}}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:0}main,footer{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -62,186 +63,212 @@ button{font:inherit}
 </defs>
 </svg>
 <canvas id="snow" aria-hidden="true"></canvas>
-<main>
 <style>
-.top{padding:18px 0 6px;text-align:center}
-.top h1{font-size:clamp(30px,5vw,50px);color:#fff3d6;text-shadow:0 3px 0 #5e0d10}
-.top p{margin:4px 0 0;color:#f3d9b0}
-.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.start .tr svg{width:100%;max-height:72vh;display:block}
-.start .panel{padding:26px}
-.start h2{font-size:clamp(26px,3.4vw,40px);color:var(--red)}
-.lead{font-size:17px;color:var(--mut);margin:10px 0 18px}
-.miss{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none}
-.miss li{display:flex;gap:10px;align-items:center;font-weight:600}
-.miss li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
-.fld{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
-.fld label{display:grid;gap:4px;font-weight:700;font-size:14px}
-.fld input{font:600 17px Nunito;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14;min-height:46px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.grd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.grd label{cursor:pointer}.grd input{position:absolute;opacity:0}.grd span{display:block;padding:10px;border:2px solid var(--line);border-radius:14px;font-size:13px;color:var(--mut);background:var(--paper);min-height:64px}.grd b{display:block;font-size:15px;color:var(--ink)}.grd input:checked+span{border-color:#b3262b;background:var(--paper2);box-shadow:0 0 0 2px #b3262b inset}.grd input:focus-visible+span{outline:3px solid #ffd76a}
-.cont{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line);font-size:15px}
-@media(max-width:820px){.start{grid-template-columns:1fr}.start .tr{order:-1;max-width:380px;margin:0 auto}}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;height:66px;background:rgba(6,12,27,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(244,206,116,.25)}
+.top .in{max-width:1360px;margin:0 auto;height:100%;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;flex:none}
+.brand i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f4ce74,#b88228);display:grid;place-items:center;box-shadow:0 0 16px rgba(244,206,116,.45)}
+.brand b{display:block;font-size:14px;color:var(--gold)}.brand small{display:block;font-size:11px;color:rgba(229,220,200,.75)}
+.nav{display:flex;gap:4px}.nav a{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;color:rgba(243,234,214,.85);text-decoration:none}.nav a:hover{color:var(--gold);background:rgba(255,255,255,.05)}
+.nav a span{margin-left:5px;padding:1px 6px;border-radius:999px;background:rgba(244,206,116,.15);color:var(--gold);font-size:10px}
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(12,26,46,.85);border:1px solid rgba(244,206,116,.35);font-size:12px;font-weight:800;color:var(--gold)}
+.ib{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(244,206,116,.35);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:18px;height:18px}.ib .sl{display:none}#bMus.off .sl{display:block}#bMus.off{opacity:.75}
+@media(max-width:1180px){.nav{display:none}}
+@media(max-width:560px){.brand small,.top .hide-s{display:none}.top .btn{padding:7px 11px}}
 </style>
-<header class="top wrap"><h1>Pregătiri de sărbători</h1><p>Misiuni de iarnă cu matematică · clasele a V-a – a VII-a</p></header>
-<div class="band"></div>
-
-<section id="vStart" class="view on"><div class="wrap start">
-<div class="panel">
-<h2>Ajută familia să se pregătească de Crăciun!</h2>
-<p class="lead">Fiecare decorațiune, bucată sau cadou are un preț: un exercițiu de matematică pentru clasa ta. Cu cât obiectul e mai frumos, cu atât exercițiul e mai greu.</p>
-<ul class="miss"><li><i>1</i>Împodobim bradul</li><li><i>2</i>Pregătim masa de Crăciun</li><li><i>3</i>Cumpărăm cadouri pentru cei dragi</li><li><i>4</i>Umblăm cu colinda prin sat</li></ul>
-<form id="fStart"><div class="fld"><label>Numele și prenumele<input id="inName" required autocomplete="off" maxlength="40"></label><label>Litera clasei<input id="inCls" autocomplete="off" maxlength="3" placeholder="A"></label></div>
-<div class="grd" role="radiogroup" aria-label="Clasa"><label><input type="radio" name="gr" value="5" checked><span><b>Clasa a V-a</b>Fracții ordinare</span></label><label><input type="radio" name="gr" value="6"><span><b>Clasa a VI-a</b>Numere raționale</span></label><label><input type="radio" name="gr" value="7"><span><b>Clasa a VII-a</b>Calcul algebric</span></label></div>
-<button class="btn gold" type="submit">Încep pregătirile</button></form>
-<div id="cont" class="cont" hidden></div>
-</div>
-<div class="tr" id="startTree"></div>
-</div></section>
+<header class="top"><div class="in">
+<a href="#hero" class="brand"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="#140e06"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg></i><span><b class="cz">Pregătiri de sărbători</b><small id="hSub">Clasele a V-a – a VII-a</small></span></a>
+<nav class="nav" id="nav" aria-label="Capitole"></nav>
+<div class="hr"><span class="pill" title="Stele câștigate">★ <b id="hStars">0</b><span style="opacity:.6">/<span id="hMax">65</span></span></span>
+<button id="bMus" class="ib off" data-act="music" aria-label="Pornește colindele" title="Colinde"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button class="ib hide-s" data-act="fs" aria-label="Ecran complet" title="Ecran complet (tabla interactivă)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+<a class="btn gold sm" href="#epi">Progresul meu</a></div>
+</div></header>
 
 <style>
-.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
-.hello h2{font-size:clamp(28px,4vw,42px);color:#fff3d6}
-.hello p{margin:4px 0 0;color:#f3d9b0}
-.mgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
-.mc{overflow:hidden;display:flex;flex-direction:column}
-.mc .pic{background:#1b0b08;border-bottom:3px solid var(--gold)}
-.mc .pic svg{display:block;width:100%;height:200px}
-.mc .bd{padding:16px;display:grid;gap:10px;flex:1}
-.mc h3{font-size:24px;color:var(--red)}
-.mc p{margin:0;color:var(--mut);font-size:15px}
-.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#c48a26,#f3cb6b);border-radius:9px}
-.cnt{font-weight:800;font-size:14px}
-.mc .btn{justify-self:start}
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:96px 16px 60px;overflow:hidden}
+.hbg{position:absolute;inset:0;z-index:0}.hbg svg{width:100%;height:100%;display:block}
+.hov{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,12,27,.6),rgba(6,12,27,.35) 45%,var(--n1)),radial-gradient(circle at 50% 42%,rgba(255,190,90,.12),transparent 60%)}
+.garl{position:absolute;top:66px;left:0;right:0;height:24px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
+.garl::before{content:'';position:absolute;top:2px;left:-2%;right:-2%;height:12px;border-bottom:1px solid rgba(244,206,116,.3);border-radius:50%}
+.garl i{width:6px;height:9px;border-radius:50%;margin-top:9px;background:#ffe8a6;box-shadow:0 0 8px 2px rgba(255,206,110,.85),0 0 18px 5px rgba(255,155,61,.45);animation:bp 2.6s ease-in-out infinite}
+.garl i:nth-child(3n){animation-delay:.7s}.garl i:nth-child(3n+1){animation-delay:1.4s;background:#ffd089}.garl i:nth-child(4n){animation-delay:2s;background:#ff9f6a}
+@keyframes bp{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.hcard{position:relative;z-index:2;max-width:880px;width:100%;padding:clamp(24px,5vw,54px);text-align:center}
+.tag{display:inline-flex;gap:8px;padding:5px 16px;border-radius:999px;background:rgba(124,22,34,.75);border:1px solid rgba(244,206,116,.45);font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold);margin-bottom:18px}
+.hcard h1{font-size:clamp(32px,6vw,60px);font-weight:900;line-height:1.12;margin-bottom:16px}
+.lead{font-size:clamp(19px,2.4vw,26px);font-style:italic;color:rgba(244,234,213,.92);max-width:640px;margin:0 auto 22px;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}.pills span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(244,206,116,.3);font-size:12px;font-weight:700}
+.form{max-width:600px;margin:0 auto;text-align:left}
+.f2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.form label{display:grid;gap:5px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.form input[type=text]{font:600 16px 'Plus Jakarta Sans',sans-serif;padding:11px 14px;border-radius:14px;border:1px solid rgba(244,206,116,.4);background:rgba(6,12,27,.8);color:#fff6e3;min-height:46px}
+.grd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}.grd label{cursor:pointer;letter-spacing:0}
+.grd input{position:absolute;opacity:0}.grd span{display:block;padding:10px 12px;border:1px solid rgba(244,206,116,.3);border-radius:16px;background:rgba(6,12,27,.6);color:var(--mut);font-size:12px;font-weight:600;min-height:62px}
+.grd b{display:block;font-size:15px;color:#fff6e3}.grd input:checked+span{border-color:var(--gold);background:rgba(124,22,34,.6);box-shadow:0 0 0 1px var(--gold) inset}.grd input:focus-visible+span{outline:3px solid #ffd76a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cont{margin-top:14px;font-size:14px;color:var(--mut);text-align:center}
+@media(max-width:560px){.f2,.grd{grid-template-columns:1fr}}
 </style>
-<section id="vHub" class="view"><div class="wrap">
-<div class="hello"><div><h2 id="hName"></h2><p><span id="hTp"></span>. Alege o misiune. Stele adunate: <b id="hStars"></b></p></div><div class="row"><button class="btn gold" data-go="vProg">Progresul meu</button><button class="btn ghost sm" data-act="logout">Alt elev</button></div></div>
-<div class="mgr" id="hubGrid"></div>
-</div></section>
+<section id="hero"><div class="hbg" id="heroBg"></div><div class="hov"></div>
+<div class="garl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="hcard glass"><div class="tag">POVESTE INTERACTIVĂ · CLASELE V–VII</div>
+<h1 class="cz gt">Pregătiri de sărbători</h1>
+<p class="lead cg">O poveste de Crăciun în care fiecare exercițiu rezolvat corect aprinde un miracol.</p>
+<div class="pills"><span>4 capitole de poveste</span><span>34 de comori</span><span>Diplomă la final</span></div>
+<div id="heroBody"></div></div>
+</section>
 
 <style>
-.mhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.mhead h2{font-size:clamp(28px,4vw,44px);color:#fff3d6}
-.mhead p{margin:4px 0 0;color:#f3d9b0;max-width:60ch}
-.mg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
-.scene{border-radius:20px;overflow:hidden;border:3px solid var(--gold);background:#1b0b08;box-shadow:0 14px 36px #0006}
-.scene svg{display:block;width:100%;height:auto}
-.prog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin:0 0 12px;color:#fff3d6}
-.items{display:grid;gap:10px}
-.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;background:var(--paper);color:var(--ink);border-radius:16px;border:2px solid var(--line)}
-.it.got{border-color:var(--gold);background:var(--paper2)}
-.it svg{width:64px;height:64px;display:block}
-.it b{display:block;line-height:1.25}.it small{display:block;color:var(--mut);font-size:13px}
-.st{color:#c48a26;font-size:15px;letter-spacing:1px}.st span{color:var(--mut);font-size:13px;letter-spacing:0;margin-left:6px}
-.won{font-weight:800;color:#2f7a4c;font-size:14px}
-.done{margin-top:14px;padding:16px;text-align:center}
-.done h3{font-size:26px;color:var(--red)}
-@media(max-width:860px){.mg{grid-template-columns:1fr}}
+.dv{display:flex;align-items:center;justify-content:center;gap:14px;margin:52px auto 28px;max-width:680px}.dv i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(244,206,116,.55),transparent)}.dv svg{flex:none}
+.chp{padding:clamp(18px,3.5vw,40px)}
+.chh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.lab{font-size:21px;font-style:italic;color:var(--gold)}.chh h2{font-size:clamp(24px,3.4vw,40px);margin-top:2px}
+.nar{font-size:clamp(18px,2vw,21px);font-style:italic;color:rgba(243,234,214,.9);margin:8px 0 0;max-width:62ch;line-height:1.4}
+.ring{display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:18px;background:rgba(5,11,22,.75);border:1px solid rgba(244,206,116,.35);flex:none}
+.ring circle{transition:stroke-dashoffset .6s}.ring b{display:block;color:var(--gold);font-size:15px}.ring small{color:var(--mut);font-size:12px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#081220;border:1px solid rgba(244,206,116,.48);box-shadow:0 28px 70px -22px #000d,0 0 40px -10px rgba(244,206,116,.14)}
+.stage .sv,.stage .sv svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.tip{font-size:13px;color:rgba(229,220,200,.8);margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px;margin-top:22px}
+.card{position:relative;display:flex;flex-direction:column;text-align:center;padding:12px;border-radius:22px;background:linear-gradient(160deg,rgba(16,28,46,.86),rgba(10,18,30,.94));border:1px solid rgba(244,206,116,.28);transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(244,206,116,.72);box-shadow:0 18px 40px -16px #000c,0 0 24px -8px rgba(244,206,116,.3)}
+.card.got{border-color:rgba(244,206,116,.6);background:linear-gradient(160deg,rgba(22,42,44,.88),rgba(12,20,32,.94))}
+.med{width:104px;height:104px;margin:10px auto 4px;border-radius:50%;padding:3px;background:linear-gradient(145deg,#fff0c0,#d4a13e 45%,#7d5918);box-shadow:0 10px 24px -6px #000c;position:relative}
+.med::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:16px;height:12px;border:2.5px solid #f4ce74;border-bottom:0;border-radius:10px 10px 0 0}
+.med div,.arc div{width:100%;height:100%;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 50% 35%,#1c2f45,#081220);display:grid;place-items:center}
+.arc{width:100%;aspect-ratio:4/3;border-radius:80px 80px 14px 14px;padding:2px;background:linear-gradient(160deg,rgba(244,206,116,.75),rgba(124,22,34,.55),rgba(212,161,62,.45))}
+.arc div{border-radius:78px 78px 12px 12px}
+.card svg{width:78%;height:78%}.med svg{width:76%;height:76%}
+.card.lk .med div svg,.card.lk .arc div svg{filter:grayscale(.55) brightness(.5)}
+.tl{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);margin-top:10px}
+.nm{font:700 17px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff6e3;margin-top:3px}
+.sb{font-size:11px;color:rgba(229,220,200,.7);margin-top:3px}
+.cs{margin-top:auto;padding-top:10px;display:grid;gap:6px}
+.won{display:block;padding:7px;border-radius:999px;font-size:11px;font-weight:800;background:#0f3328;border:1px solid rgba(244,206,116,.55);color:var(--gold)}
+.done{margin-top:18px;padding:16px;border-radius:20px;text-align:center;background:rgba(124,22,34,.35);border:1px solid rgba(244,206,116,.45)}
+.done h3{font-size:22px}
+[data-orn]{cursor:grab;touch-action:none}[data-orn]:active{cursor:grabbing}
 </style>
-<section id="vMis" class="view"><div class="wrap">
-<div class="mhead"><div><h2 id="mT"></h2><p id="mD"></p></div><div class="row"><button class="btn ghost sm" data-go="vHub">Toate misiunile</button><button class="btn gold sm" data-go="vProg">Progresul meu</button></div></div>
-<div class="mg"><div><div class="scene" id="mScene"></div></div>
-<div><div class="prog"><span class="cnt" id="mCnt"></span><div class="bar"><b id="mBar"></b></div></div><div class="items" id="mItems"></div><div id="mDone"></div></div></div>
-</div></section>
+<main id="app" hidden>
+<div class="wrap" id="chs"></div>
+<div class="dv wrap"><i></i><svg width="18" height="18" viewBox="0 0 24 24" fill="#f4ce74"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg><i></i></div>
 
 <style>
-.ph{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:18px}
-.ph h2{font-size:clamp(28px,4vw,46px);color:#fff3d6}.ph p{margin:4px 0 0;color:#f3d9b0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.sb{padding:16px;text-align:center}
-.sb b{display:block;font:700 clamp(32px,5vw,48px)/1 Philosopher,serif;color:var(--red)}
-.sb span{font-size:14px;color:var(--mut);font-weight:700}
-.dip{padding:26px;text-align:center;margin-bottom:20px;background:var(--emb) repeat-x left top/auto 26px,var(--emb) repeat-x left bottom/auto 26px,var(--paper);padding-block:46px}
-.dip h3{font-size:clamp(28px,4vw,44px);color:var(--red)}
-.dip p{margin:8px auto 0;max-width:56ch;font-size:17px}
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.pc{overflow:hidden}.pc .pic{background:#1b0b08;border-bottom:3px solid var(--gold)}.pc .pic svg{display:block;width:100%;height:240px}
-.pc .bd{padding:16px}.pc h3{font-size:24px;color:var(--red);margin-bottom:6px}
-.pc ul{margin:6px 0 0;padding-left:20px;font-size:15px}.pc .no{color:var(--mut);font-size:15px;margin:6px 0 0}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{grid-template-columns:1fr}}
+#epi{padding:0 16px}
+.dip{max-width:1320px;margin:0 auto;padding:clamp(18px,4vw,44px)}
+.dh2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(244,206,116,.3)}
+.dh2 h2{font-size:clamp(24px,4vw,42px);margin-top:4px}
+.badge{display:inline-flex;gap:6px;padding:5px 14px;border-radius:999px;background:var(--bur);border:1px solid rgba(244,206,116,.45);font-size:12px;font-weight:800;color:var(--gold)}
+.who{font:700 clamp(22px,3vw,30px)/1.2 'Cormorant Garamond',serif;color:#fff6e3;text-align:right}.who small{display:block;font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.kpi div{padding:16px;border-radius:18px;background:rgba(6,12,27,.65);border:1px solid rgba(244,206,116,.25)}
+.kpi small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:rgba(229,220,200,.7)}
+.kpi b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 'Cinzel Decorative',serif;color:var(--gold);margin-top:4px}.kpi b span{font-size:.5em;opacity:.65}
+.eg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-bottom:26px}
+.eg h3,.mb h3{font:700 22px 'Cormorant Garamond',serif;font-style:italic;color:var(--gold);margin-bottom:10px}
+.mini{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(244,206,116,.4)}.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.vit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vg{padding:12px;border-radius:18px;background:rgba(5,11,22,.65);border:1px solid rgba(244,206,116,.25)}
+.vg b{display:block;font-size:12px;color:var(--gold);margin-bottom:8px}
+.vg div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.vg span{aspect-ratio:1;border-radius:10px;background:#0c1a2e;border:1px solid rgba(244,206,116,.6);display:grid;place-items:center}.vg span svg{width:86%;height:86%}
+.vg span.lk{opacity:.35;border-color:rgba(255,255,255,.1)}
+.mbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mbs div{padding:12px;border-radius:14px;background:rgba(5,11,22,.65);border:1px solid rgba(244,206,116,.2)}
+.mbs p{display:flex;justify-content:space-between;gap:10px;margin:0 0 6px;font-size:13px;font-weight:600}.mbs p span{color:var(--gold);flex:none}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c1622,#d4a13e,#f4ce74)}
+.da{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;margin-top:22px;border-top:1px solid rgba(244,206,116,.25)}
+.msg{font-size:15px;color:var(--mut);margin:14px 0 0}
+.sig{display:none}
+@media(max-width:860px){.eg,.mbs,.vit{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.who{text-align:left}}
+@media print{body{background:#fff!important;color:#1c1710!important}#snow,.top,#hero,#chs,.dv,footer,.modal,#ytBox,#musT,.da{display:none!important}
+#app{display:block!important}.dip{background:#fffdf7!important;color:#1c1710!important;border:8px double #c49a45!important;box-shadow:none!important;backdrop-filter:none!important}
+.gt{color:#7c1622!important;-webkit-text-fill-color:#7c1622!important;background:none!important;filter:none!important}
+.kpi div,.vg,.mbs div{background:#f7f1e2!important;border-color:#c49a45!important}.kpi b,.who,.nm,.mbs p span,.vg b{color:#1c1710!important}.kpi small,.who small,.msg,.mbs p{color:#524838!important}
+.sig{display:flex!important;justify-content:space-between;margin-top:40px;font-size:12px;color:#524838}.sig div{width:220px;border-top:1px solid #1c1710;padding-top:4px}}
 </style>
-<section id="vProg" class="view"><div class="wrap">
-<div class="ph"><div><h2>Progresul meu</h2><p id="pWho"></p></div><div class="row"><button class="btn ghost sm" data-go="vHub">Înapoi la misiuni</button><button class="btn gold sm" data-act="copy">Copiază rezultatul</button></div></div>
-<div class="stats" id="pStats"></div>
-<div id="pDip"></div>
-<div class="pg" id="pGrid"></div>
-<p id="pCopy" style="margin-top:14px;color:#f3d9b0"></p>
+<section id="epi"><div class="glass dip" id="dip">
+<div class="dh2"><div><div class="cg lab">Epilog · Diplomă și fișă de progres</div><h2 class="cz gt">Progresul meu și vitrina comorilor</h2>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="badge">★ <span id="eTitle"></span></span><span style="font-size:12px;color:var(--mut)">Data: <b id="eDate" style="color:var(--ink)"></b></span></div></div>
+<div class="who" id="eWho"></div></div>
+<div class="kpi" id="eKpi"></div>
+<div class="eg"><div><h3>Bradul tău împodobit</h3><div class="mini" id="eTree"></div></div><div><h3>Vitrina comorilor</h3><div class="vit" id="eVit"></div></div></div>
+<div class="mb"><h3 id="eMbT">Stăpânirea temelor</h3><div class="mbs" id="eMb"></div></div>
+<p class="msg" id="eMsg"></p>
+<div class="sig"><div>Semnătura profesorului</div><div>Data acordării</div></div>
+<div class="da"><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="print">Tipărește diploma (A4)</button><button class="btn" data-act="copy">Copiază rezultatul</button></div><button class="btn ghost sm" data-act="logout">Alt elev</button></div>
+<p id="pCopy" class="msg"></p>
 </div></section>
 </main>
 
 <style>
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:14px;z-index:30}
+.modal{position:fixed;inset:0;background:rgba(4,8,18,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;z-index:60}
 .modal.on{display:flex}
-.dlg{width:100%;max-width:640px;max-height:94vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:22px;border:4px solid var(--gold)}
-.dh{display:flex;gap:12px;align-items:center;padding:14px 18px;background:linear-gradient(#b3262b,#86161a);color:#fff}
-.dh svg{width:56px;height:56px;flex:none;background:#fff3;border-radius:12px}
-.dh h3{font-size:22px}.dh small{display:block;color:#ffe3b0;font-size:14px}
-.db{padding:18px}
-.tp{font-size:13px;font-weight:800;color:var(--mut);margin:0 0 6px}
-.q{font-size:20px;line-height:1.7}
-.q svg{display:block;margin:8px auto;width:150px;height:150px}
-.bx{display:inline-block;width:34px;height:34px;border:2px dashed var(--red);border-radius:8px;vertical-align:middle}
-.an{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0 6px}
+.dlg{width:100%;max-width:680px;max-height:94vh;overflow:auto;border-radius:28px;padding:0;background:rgba(8,14,26,.96);border:1px solid rgba(244,206,116,.55);box-shadow:0 30px 80px -20px #000}
+.dh{display:flex;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid rgba(244,206,116,.2)}
+.dh .ic{width:64px;height:64px;flex:none;border-radius:16px;border:1px solid rgba(244,206,116,.55);background:radial-gradient(circle at 50% 35%,#1c2f45,#081220);display:grid;place-items:center}.dh .ic svg{width:86%;height:86%}
+.dh h3{font:700 clamp(22px,3vw,28px)/1.15 'Cormorant Garamond',serif;color:#fff7e6}.dh small{display:block;font-size:12px;font-weight:700;color:var(--gold)}
+.db{padding:18px 20px 20px}
+.tp{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#f3ead6;margin:0 0 10px}
+.q{font-size:19px;line-height:1.7;font-weight:600;text-align:center;padding:16px;border-radius:18px;background:var(--box);border:1px solid rgba(244,206,116,.25)}
+.q svg{display:block;margin:10px auto;max-width:100%;background:#fbf5ea;border-radius:12px;padding:6px}
+.q > svg[viewBox="-70 -70 140 140"]{width:160px;height:160px}
+.bx{display:inline-block;width:34px;height:34px;border:2px dashed var(--gold);border-radius:8px;vertical-align:middle}
+.an{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:16px 0 6px}
 .fin{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
-.fin input,.iin{width:90px;font:800 22px Nunito;text-align:center;padding:6px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#2b1a14;min-height:46px}
-.fin hr{width:100px;border:0;border-top:3px solid var(--ink);margin:0}
-.cmp button{width:66px;height:56px;font:800 28px Nunito;border-radius:14px;border:2px solid var(--line);background:#fff;color:#2b1a14;cursor:pointer}
-.cmp button:hover{border-color:var(--red)}
-.cin{width:58px;font:800 19px Nunito;text-align:center;padding:4px;border:2px solid var(--line);border-radius:10px;background:#fff;color:#2b1a14;min-height:40px;vertical-align:middle;margin:2px}sup .cin{width:46px;font-size:15px;min-height:32px}
-.pad{display:grid;grid-template-columns:repeat(4,56px);gap:6px;flex:none}.pad button{height:50px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14;font:800 22px Nunito;cursor:pointer;touch-action:manipulation}.pad button:active{background:#f3cb6b}.pad .nx{grid-column:3/5;font-size:14px;background:var(--paper2);color:var(--ink)}
-#exQ input.act,#exA input.act{border-color:#b3262b;box-shadow:0 0 0 3px #b3262b33}
-.kp button{width:48px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper2);color:var(--ink);font:800 22px Nunito;cursor:pointer}
-.note{font-size:13px;color:var(--mut);margin:4px 0 0}
-.fb{margin-top:12px;padding:12px 14px;border-radius:14px;display:none;font-size:16px}
-.fb.on{display:block}.fb.ok{background:#e1f3e6;color:#14532d}.fb.bad{background:#fde6e3;color:#7f1d1d}.fb.warn{background:#fff1cc;color:#5e4200}
+.fin input,.iin,.cin{font:800 22px 'Plus Jakarta Sans',sans-serif;text-align:center;padding:6px;border:2px solid rgba(244,206,116,.45);border-radius:14px;background:var(--box);color:var(--gold);min-height:46px;width:92px}
+.fin hr{width:100px;border:0;border-top:3px solid var(--gold);margin:0}
+.cin{width:60px;font-size:19px;min-height:40px;vertical-align:middle;margin:2px}sup .cin{width:46px;font-size:15px;min-height:32px}
+#exQ input.act,#exA input.act{border-color:#ff9b3d;box-shadow:0 0 0 3px rgba(255,155,61,.3)}
+.cmp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cmp button{min-width:66px;min-height:56px;padding:4px 16px;font:800 22px 'Plus Jakarta Sans',sans-serif;border-radius:16px;border:1px solid rgba(244,206,116,.4);background:#0a1628;color:#fff8eb;cursor:pointer}
+.cmp button:hover{border-color:var(--gold);background:#132b38}
+.note{font-size:13px;color:rgba(229,220,200,.78);margin:4px 0 0;flex:1 1 220px}
+.pad{display:grid;grid-template-columns:repeat(4,56px);gap:6px;flex:none}
+.pad button{height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);color:#fff8eb;font:800 21px 'Plus Jakarta Sans',sans-serif;cursor:pointer;touch-action:manipulation}
+.pad button:hover{background:rgba(244,206,116,.22)}.pad button:active{background:rgba(244,206,116,.4)}
+.pad [data-kp=del]{background:rgba(124,22,34,.75);color:var(--gold)}.pad .nx{grid-column:3/5;font-size:13px;color:var(--gold)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:16px;display:none;font-size:15px;border:1px solid}
+.fb.on{display:block}.fb.ok{background:rgba(15,51,40,.85);border-color:rgba(98,214,166,.5);color:#e8fff5}.fb.bad{background:rgba(58,17,24,.85);border-color:rgba(255,155,143,.45);color:#ffe8e5}.fb.warn{background:rgba(70,52,12,.8);border-color:rgba(244,206,116,.5);color:#fff1cc}
 .fb ol{margin:6px 0 0;padding-left:22px}.fb li{margin:4px 0}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.tb{margin-top:16px;padding:12px;border-radius:14px;background:var(--paper2);border:2px dashed var(--gold)}
-.tb b{display:block;font-size:13px;margin-bottom:8px}
-.pf label{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:600}
-.pf input[type=checkbox]{width:22px;height:22px;accent-color:#b3262b}
-.pinI{font:800 26px Nunito;letter-spacing:8px;text-align:center;width:180px;padding:8px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14}
-footer{padding:10px 0 26px;text-align:center;color:#f3d9b0;font-size:15px}
-footer .btn{margin-left:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid rgba(244,206,116,.2)}
+.tb{margin-top:14px;padding:12px;border-radius:16px;background:rgba(244,206,116,.08);border:1px dashed rgba(244,206,116,.55)}.tb>b{display:block;font-size:12px;color:var(--gold);margin-bottom:6px}
+.pf label{display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:600;font-size:14px}.pf input[type=checkbox]{width:20px;height:20px;accent-color:#d4a13e}
+.pf hr{border:0;border-top:1px dashed rgba(244,206,116,.3);margin:12px 0}
+.pinI{font:800 24px 'Plus Jakarta Sans',sans-serif;letter-spacing:8px;text-align:center;width:180px;padding:8px;border-radius:14px;border:1px solid rgba(244,206,116,.45);background:var(--box);color:var(--gold)}
+.diag{display:grid;gap:4px;font-size:13px;padding:10px;border-radius:12px;background:var(--box);border:1px solid rgba(244,206,116,.25);margin-bottom:10px}.diag p{display:flex;justify-content:space-between;gap:10px;margin:0}
+.txt{font:600 15px 'Plus Jakarta Sans',sans-serif;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,206,116,.4);background:var(--box);color:#fff6e3;min-height:44px;width:100%}
+#ytBox{position:fixed;left:14px;bottom:14px;z-index:45;width:256px;background:#081220;border:1px solid rgba(244,206,116,.6);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #000a;display:none}
+#ytBox.on{display:block}#ytBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#ytBox div{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;color:var(--gold);font-size:13px;font-weight:700}
+#ytBox button{background:none;border:0;color:var(--gold);font:800 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;min-height:32px}
+#musT{position:fixed;right:14px;top:76px;z-index:45;background:rgba(8,14,26,.95);color:var(--gold);border:1px solid rgba(244,206,116,.5);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none}#musT.on{opacity:1}
+footer{position:relative;z-index:4;max-width:1320px;margin:0 auto;padding:30px 16px 90px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:rgba(229,220,200,.6)}
 </style>
 <div class="modal" id="mEx" role="dialog" aria-modal="true" aria-labelledby="exT"><div class="dlg">
-<div class="dh"><span id="exI"></span><div><h3 id="exT"></h3><small id="exP"></small></div></div>
-<div class="db"><p class="tp" id="exTp"></p><div class="q" id="exQ"></div><div class="an" id="exA"></div><div class="fb" id="exF"></div>
-<div class="acts" id="exB"></div><div class="tb" id="exProf" hidden><b>Regim profesor — doar pentru profesor</b><div id="exSol"></div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="pNew">Alt exercițiu</button><button class="btn ghost sm" data-act="pGive">Pune obiectul fără exercițiu</button></div></div></div>
+<div class="dh"><span class="ic" id="exI"></span><div><small id="exP"></small><h3 id="exT"></h3></div></div>
+<div class="db"><span class="tp" id="exTp"></span><div class="q" id="exQ"></div><div class="an" id="exA"></div><div class="fb" id="exF"></div>
+<div class="tb" id="exProf" hidden><b>Regim profesor — doar pentru profesor</b><div id="exSol"></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn ghost sm" data-act="pNew">Alt exercițiu</button><button class="btn ghost sm" data-act="pGive">Pune obiectul fără exercițiu</button></div></div>
+<div class="acts" id="exB"></div></div>
 </div></div>
-
-<div class="modal" id="mPin" role="dialog" aria-modal="true"><div class="dlg" style="max-width:420px">
-<div class="dh"><div><h3>Regim profesor</h3><small>Introduceți codul PIN</small></div></div>
-<div class="db"><form id="fPin" class="row"><input class="pinI" id="inPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn sm" type="submit">Intră</button><button class="btn ghost sm" type="button" data-close>Anulează</button></form><p class="note" id="pinMsg"></p></div>
+<div class="modal" id="mPin" role="dialog" aria-modal="true"><div class="dlg" style="max-width:440px">
+<div class="dh"><div><small>Instrumente pentru profesor</small><h3>Regim profesor</h3></div></div>
+<div class="db"><form id="fPin" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><input class="pinI" id="inPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN"><button class="btn gold sm" type="submit">Intră</button><button class="btn ghost sm" type="button" data-close>Anulează</button></form><p class="note" id="pinMsg"></p></div>
 </div></div>
-
 <div class="modal" id="mProf" role="dialog" aria-modal="true"><div class="dlg">
-<div class="dh"><div><h3>Setările profesorului</h3><small>Ce teme apar în exerciții</small></div></div>
-<div class="db pf"><div id="topics"></div>
-<hr style="border:0;border-top:2px dashed var(--line)">
-<label><input type="checkbox" id="cIrr"> Cere rezultatul ca fracție ireductibilă</label>
-<hr style="border:0;border-top:2px dashed var(--line)">
-<div style="display:grid;gap:6px;font-weight:600">Colinde de pe YouTube: lipiți linkul unui videoclip sau al unui playlist
-<input id="cYt" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." style="font:600 15px Nunito;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:#2b1a14;min-height:44px"></div>
-<p class="note">Linkul se păstrează doar pe acest dispozitiv (de exemplu calculatorul de la tablă). Dacă rămâne gol, se cântă melodiile de Crăciun din aplicație.</p>
-<p class="note">În regimul profesor, la fiecare exercițiu apar butoanele „Arată rezolvarea”, „Alt exercițiu” și „Acordă obiectul”.</p>
-<div class="acts"><button class="btn sm" data-close>Gata</button><button class="btn ghost sm" data-act="reset">Șterge progresul elevului</button><button class="btn ghost sm" data-act="pOut">Ieși din regimul profesor</button></div></div>
+<div class="dh"><div><small>Regim profesor</small><h3>Setările profesorului</h3></div></div>
+<div class="db pf"><div class="diag" id="pDiag"></div><div id="topics"></div><hr>
+<label><input type="checkbox" id="cIrr"> Cere rezultatul ca fracție ireductibilă</label><hr>
+<div style="display:grid;gap:6px;font-weight:600;font-size:14px">Colinde de pe YouTube (link de videoclip sau playlist; gol = colindele implicite)<input id="cYt" class="txt" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..."></div>
+<p class="note">În regimul profesor, lângă fiecare comoară apare butonul „Pune”, iar la fiecare exercițiu — răspunsul și rezolvarea (strânse, ca să nu le vadă clasa).</p>
+<div class="acts" style="justify-content:flex-start"><button class="btn gold sm" data-close>Gata</button><button class="btn sm" data-act="unlockAll">Deblochează tot (demonstrație)</button><button class="btn ghost sm" data-act="reset">Șterge progresul elevului</button><button class="btn ghost sm" data-act="pOut">Ieși din regimul profesor</button></div></div>
 </div></div>
-
-<style>
-#bMus{position:fixed;right:14px;bottom:14px;z-index:25;width:56px;height:56px;border-radius:50%;border:3px solid #d9a441;background:linear-gradient(#d23a3f,#97191d);color:#fff;cursor:pointer;box-shadow:0 6px 16px #0006;display:grid;place-items:center;padding:0}
-#bMus svg{width:26px;height:26px}#bMus.off{background:#5a4640;opacity:.85}#bMus.off .sl{display:block}#bMus .sl{display:none}
-#bMus:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
-#musT{position:fixed;right:78px;bottom:24px;z-index:25;background:#fbf5ea;color:#2b1a14;border:2px solid #d9a441;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none}
-#musT.on{opacity:1}
-#ytBox{position:fixed;right:14px;bottom:80px;z-index:25;width:256px;background:#1b0b08;border:3px solid #d9a441;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #0007;display:none}
-#ytBox.on{display:block}#ytBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-#ytBox div{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;color:#ffe3b0;font-size:13px;font-weight:700}
-#ytBox button{background:none;border:0;color:#ffe3b0;font:800 13px Nunito;cursor:pointer;min-height:32px}
-</style>
-<button id="bMus" class="off" data-act="music" aria-label="Pornește muzica de Crăciun" title="Muzică de Crăciun"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="#fff" stroke-width="2.4"/></svg></button><span id="musT"></span><div id="ytBox" aria-label="Colinde"><div><span>Colinde</span><button data-act="ytmin">Ascunde</button></div><span id="ytF"></span></div>
-<footer><div class="band" style="margin-bottom:16px"></div>Profesor: Sergiu Godovaniuc <button class="btn ghost sm" data-act="prof" id="bProf">Regim profesor</button></footer>
-
+<span id="musT"></span><div id="ytBox" aria-label="Colinde"><div><span>Colinde</span><button data-act="ytmin">Ascunde</button></div><span id="ytF"></span></div>
+<footer><span>Pregătiri de sărbători · matematică, clasele V–VII · Profesor: Sergiu Godovaniuc</span><button class="btn ghost sm" data-act="prof" id="bProf">Regim profesor</button></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -301,16 +328,7 @@ const TREE=[
 function tier(i,y0,y1,w){const n=6,sp=2*w/n;let p=`M200 ${y0}L${200-w} ${y1}`,e=`M${200-w} ${y1}`;for(let j=0;j<n;j++){const x=200-w+sp*(j+1),seg=`Q${(x-sp/2).toFixed(1)} ${y1+13} ${x.toFixed(1)} ${y1}`;p+=seg;e+=seg}
  let nd='';for(let k=0;k<9;k++){const y=y1-12-((k*17+i*7)%Math.max(20,(y1-y0-40))),hw=w*(y-y0)/(y1-y0)*.8,x=200+(((k*37+i*13)%100)/50-1)*hw,dr=x<200?-1:1;nd+=`<path d="M${x.toFixed(1)} ${y}l${dr*13} 9" stroke="#6cc58e" stroke-width="2" stroke-linecap="round" opacity=".45"/>`}
  return `<path d="${p}Z" fill="url(#gTree)"/><path d="M200 ${y0}L${200+w} ${y1}L200 ${y1+8}z" fill="#04200f" opacity=".25"/>${nd}<path d="${e}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".92"/>`}
-function sceneTree(d,o={}){
- const Y0=[40,105,170,240,310],Y1=[150,215,285,355,430],W=[62,92,122,152,185];
- let s=`<svg viewBox="0 0 400 500" role="img" aria-label="Bradul de Crăciun"><rect width="400" height="500" fill="#24100b"/><circle cx="200" cy="240" r="250" fill="url(#gGlow)" opacity=".25"/>`;
- s+=`<path d="M0 440Q200 420 400 440V500H0z" fill="#3a2016"/><ellipse cx="200" cy="472" rx="185" ry="20" fill="#f4efe6"/><rect x="186" y="420" width="28" height="34" fill="url(#gTrunk)"/>`;
- s+=`<path d="M146 444H254L242 486H158z" fill="url(#gWood)"/><rect x="150" y="455" width="100" height="15" fill="url(#pEmbW)"/><path d="M146 444H254" stroke="#d9a441" stroke-width="3"/>`;
- for(let i=4;i>=0;i--)s+=tier(i,Y0[i],Y1[i],W[i]);
- if(d.beculete)s+=`<g class="${o.pop==='beculete'?'pop':''}">${lights()}</g>`;
- if(d.ghirlanda)s+=`<g class="${o.pop==='ghirlanda'?'pop':''}">${garland()}</g>`;
- TREE.forEach(t=>{if(t.x===undefined)return;if(d[t.id])s+=`<g transform="translate(${t.x} ${t.y})"><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="none" stroke="#f3d27a" stroke-dasharray="3 3" opacity=".7"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="none" stroke="#f3d27a" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"/>`});
- return s+'</svg>'}
+
 function iconTree(t){if(t.k==='lights')return `<svg viewBox="70 150 260 60">${lights([[[80,160],[200,200],[320,160]]])}</svg>`;if(t.k==='garland')return `<svg viewBox="70 150 260 60">${garland([[[80,160],[200,200],[320,160]]])}</svg>`;return `<svg viewBox="-34 -36 68 68">${orn(t.k,t.c)}</svg>`}
 
 /* masa */
@@ -350,7 +368,7 @@ const GIFTS=[
  {id:'ie',name:'Ie cusută cu motive populare',for:'bunica',lvl:3,c:'#fbf5ea',r:'#b3262b',e:1,x:275}];
 const GS={1:[44,38],2:[56,50],3:[72,62]};
 function sceneGifts(d,o={}){
- let s=`<svg viewBox="0 0 600 320" role="img" aria-label="Cadourile"><rect width="600" height="320" fill="url(#gSky)"/>`;
+ let s=`<svg viewBox="0 -18 600 338" role="img" aria-label="Cadourile"><rect y="-18" width="600" height="338" fill="url(#gSky)"/>`;
  for(let i=0;i<40;i++)s+=`<circle cx="${(i*149)%600}" cy="${(i*67)%150}" r="${i%5?1:1.8}" fill="#fff" opacity="${.5+(i%3)*.2}"/>`;
  s+=`<path d="M0 200Q150 160 300 190T600 180V320H0z" fill="#dfe8f5"/><path d="M0 240Q200 215 400 238T600 230V320H0z" fill="#f7f9fd"/>`;
  s+=`<g opacity=".9"><path d="M470 196l22-50 22 50z" fill="#1f5a3c"/><path d="M476 176l16-40 16 40z" fill="#2c7a50"/><path d="M60 192l18-42 18 42z" fill="#1f5a3c"/></g>`;
@@ -369,7 +387,7 @@ const HOUSES=[
 function house(x,v,h){return `${v?`<circle cx="${x}" cy="200" r="46" fill="url(#gGlow)" opacity=".45"/><path d="M${x+28} 140q-8-12 4-22q8-10-2-20" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`:''}<rect x="${x+20}" y="132" width="10" height="24" fill="#7a3e12"/><rect x="${x-38}" y="170" width="76" height="60" fill="${h.w}"/><path d="M${x-38} 220h76" stroke="#2457a8" stroke-width="3"/><path d="M${x-48} 173L${x} 128L${x+48} 173z" fill="${h.r}"/><path d="M${x-48} 173L${x} 128L${x+48} 173" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/>${[-24,10].map(dx=>`<rect x="${x+dx}" y="182" width="14" height="17" fill="${v?'#ffd56a':'#26324f'}" stroke="#2457a8" stroke-width="3"/><path d="M${x+dx+7} 182v17M${x+dx} 190.5h14" stroke="#2457a8" stroke-width="1.5"/>`).join('')}<rect x="${x-6}" y="203" width="12" height="27" fill="#6b3a17" stroke="#2457a8" stroke-width="2"/>${v?`<path transform="translate(${x} 110)" d="${star8(11,5)}" fill="url(#gGold)" filter="url(#fGlow)"/>`:''}`}
 const HX=[55,153,251,349,447,545];
 function sceneCarols(d,o={}){
- let s=`<svg viewBox="0 0 600 300" role="img" aria-label="Satul cu colindători"><rect width="600" height="300" fill="url(#gSky)"/><circle cx="520" cy="56" r="26" fill="#fff6d8"/><circle cx="520" cy="56" r="60" fill="url(#gGlow)" opacity=".4"/>`;
+ let s=`<svg viewBox="0 -38 600 338" role="img" aria-label="Satul cu colindători"><rect y="-38" width="600" height="338" fill="url(#gSky)"/><circle cx="520" cy="56" r="26" fill="#fff6d8"/><circle cx="520" cy="56" r="60" fill="url(#gGlow)" opacity=".4"/>`;
  for(let i=0;i<46;i++)s+=`<circle cx="${(i*131)%600}" cy="${(i*53)%110}" r="${i%6?1:1.8}" fill="#fff" opacity="${.45+(i%3)*.2}"/>`;
  s+=`<path d="M0 226Q300 214 600 226V300H0z" fill="#f4f7fc"/>`;
  HOUSES.forEach((h,i)=>{const v=!!d[h.id];s+=`<g class="${o.pop===h.id?'pop':''}" opacity="${v||o.slots===undefined||v?1:(o.slots?.55:1)}">${house(HX[i],v,h)}</g>`});
@@ -525,25 +543,98 @@ const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
 let lastTp='';
 function getEx(l,m){const gr=S.grade||5,G=GR[gr];let tp=(C.tp[gr]||[]).filter(t=>G[t]);if(!tp.length)tp=Object.keys(G);if(!S.seen)S.seen=[];const ord=[l,l-1,l+1,l-2,l+2].filter(x=>x>=1&&x<=3);for(const L of ord){let av=tp.filter(t=>G[t][L]);if(!av.length)continue;const av2=av.filter(t=>t!==lastTp);if(av2.length)av=av2;let e,t;for(let i=0;i<60;i++){t=pick(av);e=G[t][L](m);if(!S.seen.includes(e.q))break}lastTp=t;S.seen.push(e.q);if(S.seen.length>400)S.seen=S.seen.slice(-400);save();return Object.assign(e,{tp:t})}}
 
-/* ---------- vederi ---------- */
+/* ---------- scena bradului: camera bunicilor (16:9), podoabe mutabile ---------- */
+function sceneTree(d,o={}){
+ const P=o.pos||S.pos||{},Y0=[40,105,170,240,310],Y1=[150,215,285,355,430],W=[62,92,122,152,185];
+ let s=`<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bradul de Crăciun în casa bunicilor"><defs><linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10221d"/><stop offset="1" stop-color="#0a1411"/></linearGradient><radialGradient id="gFire"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>`;
+ s+=`<rect width="960" height="540" fill="url(#gRoom)"/><rect width="960" height="430" fill="url(#pEmb)" opacity=".06"/><rect y="30" width="960" height="16" fill="url(#pEmbW)" opacity=".55"/>`;
+ s+=`<g><rect x="70" y="100" width="170" height="210" rx="6" fill="url(#gSky)"/>${Array.from({length:22},(_,i)=>`<circle cx="${80+(i*53)%150}" cy="${110+(i*37)%180}" r="${i%4?1.4:2.2}" fill="#fff" opacity=".8"/>`).join('')}<circle cx="200" cy="140" r="16" fill="#fff6d8"/><path d="M70 270q85-26 170 0v40H70z" fill="#e8eef8"/><path d="M155 100v210M70 205h170" stroke="#5a3214" stroke-width="7"/><rect x="66" y="96" width="178" height="218" rx="8" fill="none" stroke="#6b3f1c" stroke-width="10"/><rect x="58" y="310" width="194" height="12" rx="3" fill="#7a4a22"/></g>`;
+ s+=`<g><rect x="720" y="230" width="190" height="200" fill="#3a2a22"/><rect x="706" y="214" width="218" height="22" rx="4" fill="#5a4032"/><rect x="752" y="300" width="126" height="130" rx="60" ry="60" fill="#120806"/><ellipse cx="815" cy="395" rx="80" ry="60" fill="url(#gFire)" class="bl"/><path d="M790 425q8-40 25-55q-5 25 12 30q2-22 14-36q12 30 2 61z" fill="#ff9b3d"/><path d="M800 425q6-24 18-32q0 18 12 20q4-12 10-18q6 18 0 30z" fill="#ffe08a"/><rect x="780" y="418" width="70" height="10" rx="3" fill="#6b3f1c"/><path d="M730 230v-10M900 230v-10" stroke="#d9a441" stroke-width="3"/><g transform="translate(760 205)"><rect x="-4" y="-22" width="8" height="22" rx="2" fill="#fff6dd"/><ellipse cy="-27" rx="3.5" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/></g><g transform="translate(870 205)"><rect x="-4" y="-22" width="8" height="22" rx="2" fill="#fff6dd"/><ellipse cy="-27" rx="3.5" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/></g></g>`;
+ s+=`<path d="M0 430H960V540H0z" fill="#2a170e"/>${Array.from({length:12},(_,i)=>`<path d="M${i*84} 430l-30 110" stroke="#1c0f08" stroke-width="2"/>`).join('')}<ellipse cx="480" cy="488" rx="250" ry="34" fill="#7c1622"/><ellipse cx="480" cy="488" rx="232" ry="27" fill="none" stroke="#f4ce74" stroke-width="2" stroke-dasharray="6 6"/>`;
+ s+=`<circle cx="480" cy="260" r="300" fill="url(#gGlow)" opacity=".18"/><g id="treeG" transform="translate(280 6)">`;
+ s+=`<rect x="186" y="420" width="28" height="34" fill="url(#gTrunk)"/><path d="M146 444H254L242 486H158z" fill="url(#gWood)"/><rect x="150" y="455" width="100" height="15" fill="url(#pEmbW)"/><path d="M146 444H254" stroke="#d9a441" stroke-width="3"/>`;
+ for(let i=4;i>=0;i--)s+=tier(i,Y0[i],Y1[i],W[i]);
+ if(d.beculete)s+=`<g class="${o.pop==='beculete'?'pop':''}">${lights()}</g>`;
+ if(d.ghirlanda)s+=`<g class="${o.pop==='ghirlanda'?'pop':''}">${garland()}</g>`;
+ TREE.forEach(t=>{if(t.x===undefined)return;const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="none" stroke="#f3d27a" stroke-dasharray="3 3" opacity=".7"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="none" stroke="#f3d27a" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"/>`});
+ s+=`</g>`;
+ const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
+ gd.slice(0,8).forEach((g,i)=>{const x=[372,600,330,640,410,560,290,690][i],y=[500,500,516,516,520,522,500,500][i];s+=`<g transform="translate(${x} ${y}) scale(.55)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
+ return s+'</svg>'}
+
+/* ---------- capitolele ---------- */
+const CHM={tree:{lab:'Capitolul I',nar:'În casa bunicilor, lângă sobă, bradul așteaptă podoabele. Fiecare podoabă se câștigă cu un exercițiu, iar apoi o poți muta cu mouse-ul sau cu degetul pe ramuri.'},
+ table:{lab:'Capitolul II',nar:'Pe masa acoperită cu ștergar se așază bucatele tradiționale. Rezolvă exercițiile ca să pregătești masa de Crăciun.'},
+ gifts:{lab:'Capitolul III',nar:'La târgul de iarnă alegi câte un dar pentru fiecare om drag. Prețul fiecărui cadou este un exercițiu. Darurile ajung și sub brad.'},
+ carols:{lab:'Capitolul IV',nar:'Seara pornești cu Steaua prin sat. Gazdele deschid ușa celor care rezolvă exercițiul. Atinge cerul ca să lansezi artificii!'}};
+const TL={1:'★ CLASIC',2:'★★ NOBIL',3:'★★★ REGAL'};
+let showForm=false;
+const logged=()=>!!S.name&&!showForm;
+const CL=()=>{const L=(S.cls||'').replace(/^\d+/,'');return GN[S.grade||5]+(L?' '+L:'')};
 const total=()=>MK.reduce((a,k)=>a+MS[k].items.length,0);
 const maxStars=()=>MK.reduce((a,k)=>a+MS[k].items.reduce((b,i)=>b+i.lvl,0),0);
 const gotN=k=>MS[k].items.filter(i=>S.done[k][i.id]).length;
-function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));if(v==='vHub')renderHub();if(v==='vProg')renderProg();if(v==='vStart')renderStart();scrollTo(0,0)}
-function renderStart(){$('#startTree').innerHTML=sceneTree(Object.fromEntries(TREE.map(t=>[t.id,1])));const c=$('#cont');if(S.name){c.hidden=false;c.innerHTML=`Pe acest dispozitiv există progresul elevului <b>${esc(S.name)}</b>${S.cls?`, clasa ${esc(S.cls)}`:''}. <div class="row" style="margin-top:8px"><button class="btn sm" data-act="resume">Continuă</button></div>`}else c.hidden=true}
-function renderHub(){$('#hName').textContent=`Spor la pregătiri, ${S.name}!`;$('#hTp').textContent=`Clasa ${GN[S.grade||5]} · ${GT[S.grade||5]}`;$('#hStars').textContent=`${S.st.stars} din ${maxStars()}`;
- $('#hubGrid').innerHTML=MK.map((k,i)=>{const M=MS[k],g=gotN(k),n=M.items.length;return `<article class="panel mc"><div class="pic">${M.scene(S.done[k],{slots:true}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div><div class="bd"><h3>${i+1}. ${M.t}</h3><p>${M.desc}</p><div class="cnt">${g} din ${n} obiecte</div><div class="bar"><b style="width:${g/n*100}%"></b></div><button class="btn sm${g===n?' gold':''}" data-m="${k}">${g===n?'Vezi misiunea':g?'Continuă':'Începe'}</button></div></article>`}).join('')}
-let curM='tree';
-function renderMis(k,pop){curM=k;const M=MS[k],d=S.done[k],g=gotN(k),n=M.items.length;$('#mT').textContent=M.t;$('#mD').textContent=M.desc;$('#mCnt').textContent=`${g} / ${n}`;$('#mBar').style.width=g/n*100+'%';$('#mScene').innerHTML=M.scene(d,{slots:true,pop});
- $('#mItems').innerHTML=[...M.items].sort((a,b)=>a.lvl-b.lvl).map(i=>`<div class="it${d[i.id]?' got':''}">${M.icon(i)}<div><b>${i.name}</b>${M.sub?`<small>${M.sub(i)}</small>`:''}<div class="st">${'★'.repeat(i.lvl)}<span>${LV[i.lvl]}</span></div></div>${d[i.id]?'<span class="won">Câștigat</span>':`<span class="row" style="gap:6px;justify-content:flex-end">${prof?`<button class="btn gold sm" data-give="${i.id}" title="Regim profesor">Pune</button>`:''}<button class="btn sm" data-buy="${i.id}">Rezolvă</button></span>`}</div>`).join('');
- const all=MK.every(x=>gotN(x)===MS[x].items.length);
- $('#mDone').innerHTML=g===n?`<div class="panel done"><h3>Misiune îndeplinită!</h3><p>${all?'Ai terminat toate pregătirile de sărbători. Vezi ce ai câștigat!':'Felicitări! Treci la următoarea misiune.'}</p><button class="btn gold" data-go="${all?'vProg':'vHub'}">${all?'Progresul meu':'Următoarea misiune'}</button></div>`:''}
-function renderProg(){const T=total(),got=MK.reduce((a,k)=>a+gotN(k),0),mdone=MK.filter(k=>gotN(k)===MS[k].items.length).length;
- $('#pWho').textContent=`${S.name}${S.cls?', clasa '+S.cls:''}`;
- $('#pStats').innerHTML=[[`${S.st.stars}`,`stele din ${maxStars()}`],[`${got}`,`obiecte din ${T}`],[`${S.st.ok}`,`exerciții rezolvate`],[`${mdone}/4`,`misiuni îndeplinite`]].map(([b,s])=>`<div class="panel sb"><b>${b}</b><span>${s}</span></div>`).join('');
- const pct=S.st.ok?Math.round(S.st.first/S.st.ok*100):0;
- $('#pDip').innerHTML=got===T?`<div class="panel dip"><h3>Diplomă de Meșter al Fracțiilor</h3><p>Se acordă elevului <b>${esc(S.name)}</b>${S.cls?`, clasa ${esc(S.cls)}`:''}, care a împodobit bradul, a pregătit masa de Crăciun, a cumpărat cadouri pentru cei dragi și a umblat cu colinda prin tot satul. Din prima încercare: ${S.st.first} exerciții (${pct}%).</p><p style="font-family:Philosopher,serif;font-size:22px;color:#b3262b">Sărbători fericite!</p></div>`:`<div class="panel dip"><h3>Pregătirile continuă</h3><p>Mai ai de câștigat ${T-got} obiecte. Exerciții rezolvate din prima încercare: ${S.st.first} (${pct}%).</p></div>`;
- $('#pGrid').innerHTML=MK.map(k=>{const M=MS[k],its=M.items.filter(i=>S.done[k][i.id]);return `<article class="panel pc"><div class="pic">${M.scene(S.done[k],{}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div><div class="bd"><h3>${M.t}</h3><div class="cnt">${its.length} din ${M.items.length}</div>${its.length?`<ul>${its.map(i=>`<li>${i.name}${k==='gifts'?' — pentru '+i.for:k==='carols'?' — '+i.gift:''}</li>`).join('')}</ul>`:'<p class="no">Încă nimic câștigat aici.</p>'}</div></article>`}).join('')}
+const gotAll=()=>MK.reduce((a,k)=>a+gotN(k),0);
+const STAR=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#f4ce74"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg>`;
+function honor(n){return n>=34?'Maestru al Sărbătorilor':n>=20?'Păstrătorul Tradițiilor':n>=10?'Călătorul Stelelor':'Ucenicul Fulgilor'}
+
+function renderHeader(){$('#hStars').textContent=S.st.stars;$('#hMax').textContent=maxStars();
+ $('#hSub').textContent=logged()?`Clasa ${GN[S.grade||5]} · ${GT[S.grade||5]}`:'Clasele a V-a – a VII-a';
+ $('#nav').innerHTML=logged()?MK.map((k,i)=>`<a href="#ch-${k}">${['I','II','III','IV'][i]}. ${['Bradul','Masa','Cadourile','Colinda'][i]}<span>${gotN(k)}/${MS[k].items.length}</span></a>`).join(''):''}
+function renderHero(){const H=$('#heroBody');
+ if(logged()){H.innerHTML=`<p class="cg" style="font-size:24px;margin:0 0 6px">Bine ai venit, <b>${esc(S.name)}</b>!</p><p style="margin:0 0 20px;color:var(--mut)">Clasa ${esc(CL())} · ${GT[S.grade||5]} · ${gotAll()} din ${total()} comori câștigate</p><div class="cta"><button class="btn gold" data-act="next">${gotAll()?'Continuă misiunea':'Intră în poveste'}</button><button class="btn ghost" data-act="logout">Alt elev</button></div>`;return}
+ H.innerHTML=`<form id="fStart" class="form"><div class="f2"><label>NUMELE ȘI PRENUMELE<input type="text" id="inName" required autocomplete="off" maxlength="40"></label><label>LITERA CLASEI<input type="text" id="inCls" autocomplete="off" maxlength="3" placeholder="A"></label></div>
+ <div class="grd" role="radiogroup" aria-label="Clasa"><label><input type="radio" name="gr" value="5" checked><span><b>Clasa a V-a</b>Fracții ordinare</span></label><label><input type="radio" name="gr" value="6"><span><b>Clasa a VI-a</b>Numere raționale</span></label><label><input type="radio" name="gr" value="7"><span><b>Clasa a VII-a</b>Calcul algebric</span></label></div>
+ <div class="cta"><button class="btn gold" type="submit">Intră în poveste</button></div></form>${S.name?`<p class="cont">Pe acest dispozitiv există progresul elevului <b>${esc(S.name)}</b>. <button class="btn ghost sm" data-act="resume">Continuă</button></p>`:''}`;
+ $('#fStart').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#inName').value.trim();if(!n)return;S=blank();S.name=n;S.grade=+(document.querySelector('[name=gr]:checked')||{value:5}).value;S.cls=S.grade+$('#inCls').value.trim().toUpperCase();save();showForm=false;renderAll();setTimeout(()=>$('#ch-tree').scrollIntoView({behavior:'smooth'}),80)})}
+function card(k,i){const M=MS[k],g=!!S.done[k][i.id],fr=k==='tree'?`<div class="med"><div>${M.icon(i)}</div></div>`:`<div class="arc"><div>${M.icon(i)}</div></div>`;
+ return `<div class="card${g?' got':' lk'}">${fr}<div class="tl">${TL[i.lvl]}</div><div class="nm">${i.name}</div>${M.sub?`<div class="sb">${M.sub(i)}</div>`:''}<div class="cs">${g?`<span class="won">Câștigat · ${'★'.repeat(i.lvl)}</span>`:`<button class="btn sm" data-buy="${i.id}" data-k="${k}">Rezolvă exercițiul</button>${prof?`<button class="btn gold sm" data-give="${i.id}" data-k="${k}">Pune</button>`:''}`}</div></div>`}
+function buildChapters(){$('#chs').innerHTML=MK.map((k,ci)=>`<section id="ch-${k}"><div class="dv"><i></i>${STAR}<i></i></div><div class="glass chp"><div class="chh"><div><div class="cg lab">${CHM[k].lab}</div><h2 class="cz gt">${MS[k].t}</h2><p class="cg nar">${CHM[k].nar}</p></div><div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="rgba(244,206,116,.18)" stroke-width="3.5"/><circle id="rg-${k}" cx="24" cy="24" r="19" fill="none" stroke="#f4ce74" stroke-width="3.5" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg><div><b id="cn-${k}"></b><small id="cst-${k}"></small></div></div></div>
+ <div class="stage"><div class="sv" id="stg-${k}"></div>${k==='carols'?'<canvas id="fwc" aria-label="Cerul pentru artificii"></canvas>':''}</div>${k==='tree'?'<p class="tip">Podoabele câștigate se pot muta pe brad: trage-le cu mouse-ul sau cu degetul. Locul lor se păstrează.</p>':k==='carols'?'<p class="tip">Atinge cerul de deasupra satului ca să lansezi artificii.</p>':''}
+ <div class="cards" id="cards-${k}"></div><div id="dn-${k}"></div></div></section>`).join('');
+ MK.forEach(k=>updateChapter(k));fwSize();const c=$('#fwc');if(c)c.addEventListener('pointerdown',ev=>{const r=c.getBoundingClientRect();rocket(ev.clientX-r.left,Math.max(30,ev.clientY-r.top))})}
+function updateChapter(k,pop){const M=MS[k],d=S.done[k],g=gotN(k),n=M.items.length,st=M.items.filter(i=>d[i.id]).reduce((a,i)=>a+i.lvl,0),sm=M.items.reduce((a,i)=>a+i.lvl,0);
+ $('#stg-'+k).innerHTML=M.scene(d,{slots:true,pop,drag:k==='tree'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+ $('#cards-'+k).innerHTML=[...M.items].sort((a,b)=>a.lvl-b.lvl).map(i=>card(k,i)).join('');
+ $('#cn-'+k).textContent=`${g} / ${n}`;$('#cst-'+k).textContent=`★ ${st} / ${sm}`;$('#rg-'+k).style.strokeDashoffset=String(119.38*(1-g/n));
+ const all=gotAll()===total();$('#dn-'+k).innerHTML=g===n?`<div class="done"><h3 class="cz gt">Capitol încheiat!</h3><p style="margin:6px 0 12px">${all?'Ai aprins toate miracolele de Crăciun. Deschide diploma!':'Felicitări! Treci la capitolul următor.'}</p><button class="btn gold" data-act="${all?'toEpi':'next'}">${all?'Deschide diploma':'Capitolul următor'}</button></div>`:'';
+ if(k==='tree')bindDrag()}
+function bindDrag(){const svg=$('#stg-tree svg');if(!svg)return;const tg=svg.querySelector('#treeG');
+ svg.querySelectorAll('[data-orn]').forEach(g=>g.addEventListener('pointerdown',ev=>{ev.preventDefault();try{g.setPointerCapture(ev.pointerId)}catch(e){}const id=g.dataset.orn;
+  const mv=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(tg.getScreenCTM().inverse());const x=Math.max(20,Math.min(380,p.x)),y=Math.max(30,Math.min(470,p.y));g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);(S.pos=S.pos||{})[id]=[+x.toFixed(1),+y.toFixed(1)]};
+  const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);save();renderEpi();chime(1568)};
+  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}))}
+function renderEpi(){if(!logged())return;const T=total(),got=gotAll(),acc=S.st.tries?Math.round(S.st.ok/S.st.tries*100):100;
+ $('#eTitle').textContent=honor(got);$('#eDate').textContent=new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
+ $('#eWho').innerHTML=`<small>Diploma se acordă elevului</small>${esc(S.name)}<small>Clasa ${esc(CL())} · ${GT[S.grade||5]}</small>`;
+ $('#eKpi').innerHTML=[['COMORI CÂȘTIGATE',got,'/ '+T],['STELE AURII',S.st.stars,'/ '+maxStars()],['ACURATEȚE',acc+'%',''],['CORECTE DIN PRIMA',S.st.first,'']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}<span> ${c}</span></b></div>`).join('');
+ $('#eTree').innerHTML=sceneTree(S.done.tree,{});
+ $('#eVit').innerHTML=MK.map(k=>`<div class="vg"><b>${CHM[k].lab} · ${MS[k].t}</b><div>${MS[k].items.map(i=>`<span class="${S.done[k][i.id]?'':'lk'}" title="${i.name}">${MS[k].icon(i)}</span>`).join('')}</div></div>`).join('');
+ const gr=S.grade||5,sk=S.sk||{};$('#eMbT').textContent=`Stăpânirea temelor · clasa ${GN[gr]}`;
+ $('#eMb').innerHTML=Object.entries(TOPS[gr]).map(([t,l])=>{const x=sk[t]||{a:0,c:0},r=x.a?Math.round(x.c/x.a*100):0;return `<div><p>${l}<span>${x.c}/${x.a} (${r}%)</span></p><div class="bar"><i style="width:${r}%"></i></div></div>`}).join('');
+ $('#eMsg').textContent=got===T?`Felicitări! Ai împodobit bradul, ai pregătit masa, ai cumpărat toate cadourile și ai colindat tot satul. Sărbători fericite!`:`Mai ai de câștigat ${T-got} comori. Continuă povestea!`}
+function renderAll(){renderHeader();renderHero();$('#app').hidden=!logged();if(logged()){buildChapters();renderEpi()}}
+function nextCh(){const k=MK.find(k=>gotN(k)<MS[k].items.length)||MK[0];$('#ch-'+k).scrollIntoView({behavior:'smooth'})}
+
+/* ---------- artificii ---------- */
+const FW={r:[],p:[],run:false};
+function fwSize(){const c=$('#fwc');if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0)}
+function rocket(x,ty){const c=$('#fwc');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=c.getBoundingClientRect().height;FW.r.push({x,y:h,ty,vy:-(h/45)-Math.random()*2,c:pick(['#f4ce74','#ff5b6e','#58e3b0','#70b8ff','#fff2c2'])});if(!FW.run){FW.run=true;requestAnimationFrame(fwTick)}}
+function fwTick(){const c=$('#fwc');if(!c){FW.run=false;return}const x=c.getContext('2d'),r=c.getBoundingClientRect();x.clearRect(0,0,r.width,r.height);
+ for(let i=FW.r.length-1;i>=0;i--){const k=FW.r[i];k.y+=k.vy;x.fillStyle='#fff5d6';x.beginPath();x.arc(k.x,k.y,2.5,0,7);x.fill();if(k.y<=k.ty){for(let j=0;j<56;j++){const a=j/56*Math.PI*2,sp=1.5+Math.random()*3.6;FW.p.push({x:k.x,y:k.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:k.c,l:1})}FW.r.splice(i,1);boom()}}
+ for(let i=FW.p.length-1;i>=0;i--){const p=FW.p[i];x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill();p.x+=p.vx;p.y+=p.vy;p.vx*=.965;p.vy=p.vy*.965+.055;p.l-=.015;if(p.l<=0)FW.p.splice(i,1)}
+ x.globalAlpha=1;if(FW.r.length||FW.p.length)requestAnimationFrame(fwTick);else{FW.run=false;x.clearRect(0,0,r.width,r.height)}}
+function salvo(){const c=$('#fwc');if(!c)return;const r=c.getBoundingClientRect();[.2,.4,.6,.8].forEach((p,i)=>setTimeout(()=>rocket(r.width*p,r.height*(.12+Math.random()*.25)),i*260))}
+addEventListener('resize',fwSize);
+
+/* ---------- sunete mici ---------- */
+function ensAC(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();return true}catch(e){return false}}
+function chime(f=1760){if(!mus||!ensAC())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)}
+function fanfare(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>chime(f),i*90))}
+function boom(){if(!mus||!ensAC())return;const b=AC.createBuffer(1,AC.sampleRate*.2|0,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.3);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=540;g.gain.value=.08;s.connect(f).connect(g).connect(AC.destination);s.start()}
+
+/* ---------- fundalul eroului ---------- */
+$('#heroBg').innerHTML=sceneCarols(Object.fromEntries(HOUSES.map(h=>[h.id,1]))).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" aria-hidden="true" ');
 
 /* ---------- fereastra exercițiului ---------- */
 function openEx(k,id){const it=MS[k].items.find(i=>i.id===id);cur={k,it,ex:getEx(it.lvl,k),tries:0,clean:true,locked:false};$('#exI').innerHTML=MS[k].icon(it);$('#exT').textContent=it.name;$('#exP').textContent=`Prețul: ${'★'.repeat(it.lvl)} · nivel ${LV[it.lvl]}`;drawEx();$('#mEx').classList.add('on');setTimeout(()=>{const f=$('#exA input');if(f)f.focus()},50)}
@@ -576,53 +667,55 @@ function check(v){if(!cur||cur.locked)return;const e=cur.ex,r=judge(e,v);
  if(r==='mixw'){fb('warn','În numărul mixt, fracția trebuie să fie subunitară (numărătorul mai mic decât numitorul).');return}
  if(r==='exact'){cur.clean=false;fb('warn','Fracția este egală cu răspunsul, dar nu are numitorul cerut. Verifică numitorul.');return}
  if(r==='irr'){cur.clean=false;fb('warn','Valoarea este corectă, dar fracția se mai poate simplifica. Împarte numărătorul și numitorul la divizorul lor comun.');return}
- S.st.tries++;
+ S.st.tries++;{const sk=(S.sk=S.sk||{});const x=sk[e.tp]=sk[e.tp]||{a:0,c:0};x.a++;if(r==='ok')x.c++}
  if(r==='ok'){award(cur.clean&&cur.tries===0);return}
- cur.tries++;cur.clean=false;save();
+ cur.tries++;cur.clean=false;save();chime(294);
  if(cur.tries===1)fb('bad',`Nu este corect încă. Indiciu: ${e.s[0]}`);
  else{lock();fb('bad',`Iată rezolvarea pas cu pas:${solH(e)}Acum încearcă un exercițiu nou, de același nivel.`);$('#exB').innerHTML=`<button class="btn" data-act="again">Alt exercițiu</button><button class="btn ghost sm" data-act="close">Închide</button>`}}
-function award(first){const{k,it}=cur;S.done[k][it.id]=true;S.st.ok++;if(first)S.st.first++;S.st.stars+=it.lvl;save();lock();
+function award(first){const{k,it}=cur;fanfare();S.done[k][it.id]=true;S.st.ok++;if(first)S.st.first++;S.st.stars+=it.lvl;save();lock();
  fb('ok',`<b>Corect!</b> ${first?'Din prima încercare! ':''}${it.name} ${MS[k].place}. +${it.lvl} ${it.lvl===1?'stea':'stele'}.<details style="margin-top:6px"><summary>Vezi rezolvarea</summary>${solH(cur.ex)}</details>`);
  $('#exB').innerHTML=`<button class="btn gold" data-act="cont">Continuă</button>`;cur.won=true}
-function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won)renderMis(cur.k,cur.it.id);cur=null}
+function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won){const k=cur.k,id=cur.it.id;updateChapter(k,id);renderHeader();renderEpi();if(k==='carols'&&(gotN('carols')===MS.carols.items.length||id==='c6'))setTimeout(salvo,300);else if(k==='carols')setTimeout(()=>{const c=$('#fwc');if(c){const r=c.getBoundingClientRect();rocket(r.width*(.3+Math.random()*.4),r.height*.2)}},300)}cur=null}
 
 /* ---------- evenimente ---------- */
-$('#fStart').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#inName').value.trim();if(!n)return;S=blank();S.name=n;S.grade=+(document.querySelector('[name=gr]:checked')||{value:5}).value;S.cls=S.grade+$('#inCls').value.trim().toUpperCase();save();show('vHub')});
-$('#fPin').addEventListener('submit',ev=>{ev.preventDefault();/*pin*/const ph=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};if(ph('sarb#'+$('#inPin').value)===2346226292){prof=true;$('#mPin').classList.remove('on');if($('#vMis').classList.contains('on'))renderMis(curM);$('#bProf').textContent='Setări profesor';openProf()}else $('#pinMsg').textContent='PIN greșit.';$('#inPin').value=''});
-function openProf(){const gr=S.grade||5;$('#topics').innerHTML=`<p class="note" style="margin:0 0 4px">Clasa ${GN[gr]} — ${GT[gr]}</p>`+Object.entries(TOPS[gr]).map(([k,v])=>`<label><input type="checkbox" data-tp="${k}" ${(C.tp[gr]||[]).includes(k)?'checked':''}> ${v}</label>`).join('');$('#cIrr').checked=C.irr;$('#cYt').value=C.yt||'';$('#mProf').classList.add('on')}
+$('#fPin').addEventListener('submit',ev=>{ev.preventDefault();/*pin*/const ph=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};if(ph('sarb#'+$('#inPin').value)===2346226292){prof=true;$('#mPin').classList.remove('on');if(logged())MK.forEach(k=>updateChapter(k));$('#bProf').textContent='Setări profesor';openProf()}else $('#pinMsg').textContent='PIN greșit.';$('#inPin').value=''});
+function openProf(){const gr=S.grade||5,sk=S.sk||{};$('#pDiag').innerHTML=`<b style="color:var(--gold)">Diagnostic: ${logged()?esc(S.name)+', clasa '+esc(CL()):'niciun elev'} (corecte / încercări)</b>`+Object.entries(TOPS[gr]).map(([t,l])=>{const x=sk[t]||{a:0,c:0},r=x.a?Math.round(x.c/x.a*100):0;return `<p><span>${l}</span><span style="color:${x.a&&r<60?'#ff9b8f':'#62d6a6'};font-weight:800">${x.c}/${x.a}</span></p>`}).join('');
+ $('#topics').innerHTML=`<p class="note" style="margin:0 0 4px">Temele din exerciții · clasa ${GN[gr]} — ${GT[gr]}</p>`+Object.entries(TOPS[gr]).map(([k,v])=>`<label><input type="checkbox" data-tp="${k}" ${(C.tp[gr]||[]).includes(k)?'checked':''}> ${v}</label>`).join('');$('#cIrr').checked=C.irr;$('#cYt').value=C.yt||'';$('#mProf').classList.add('on')}
 $('#mProf').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.tp){const gr=S.grade||5;C.tp[gr]=[...document.querySelectorAll('[data-tp]:checked')].map(x=>x.dataset.tp);if(!C.tp[gr].length){t.checked=true;C.tp[gr]=[t.dataset.tp]}}if(t.id==='cIrr')C.irr=t.checked;if(t.id==='cYt'){C.yt=t.value.trim();if(mus){setMusic(false);setMusic(true)}}saveC()});
 $('#mEx').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){ev.preventDefault();act('check')}});
 function act(a){
  if(a==='check'&&cur){const e=cur.ex;check(e.t==='frac'?[$('#aN').value.trim(),$('#aD').value.trim()]:e.t==='mix'?[$('#aW').value.trim(),$('#aN').value.trim(),$('#aD').value.trim()]:e.t==='multi'?e.src.map((_,i)=>[$('#mN'+i).value.trim(),$('#mD'+i).value.trim()]):e.t==='val'?$('#aV').value.trim():e.t==='coef'?e.a.map((_,i)=>$('#c'+i).value.trim()):$('#aI').value.trim())}
  else if(a==='close'||a==='cont')closeEx();
  else if(a==='again'&&cur){cur.ex=getEx(cur.it.lvl,cur.k);cur.tries=0;cur.locked=false;drawEx();fb('warn','Exercițiu nou. Mult succes!')}
- else if(a==='pSol'&&cur)fb('warn',`Răspuns: <b>${ansH(cur.ex)}</b>${solH(cur.ex)}`);
  else if(a==='pNew'&&cur){cur.ex=getEx(cur.it.lvl,cur.k);cur.tries=0;cur.locked=false;drawEx()}
  else if(a==='pGive'&&cur&&!cur.won)award(false);
  else if(a==='prof'){if(prof)openProf();else{$('#pinMsg').textContent='';$('#mPin').classList.add('on');setTimeout(()=>$('#inPin').focus(),50)}}
- else if(a==='pOut'){prof=false;if($('#vMis').classList.contains('on'))renderMis(curM);$('#bProf').textContent='Regim profesor';$('#mProf').classList.remove('on')}
- else if(a==='reset'){const n=S.name,c=S.cls;S=blank();S.name=n;S.cls=c;save();$('#mProf').classList.remove('on');show(S.name?'vHub':'vStart')}
- else if(a==='resume')show('vHub');
- else if(a==='logout')show('vStart');
+ else if(a==='pOut'){prof=false;if(logged())MK.forEach(k=>updateChapter(k));$('#bProf').textContent='Regim profesor';$('#mProf').classList.remove('on')}
+ else if(a==='reset'){const n=S.name,c=S.cls,g=S.grade;S=blank();S.name=n;S.cls=c;S.grade=g;save();$('#mProf').classList.remove('on');renderAll()}
+ else if(a==='unlockAll'&&prof){MK.forEach(k=>MS[k].items.forEach(i=>{if(!S.done[k][i.id]){S.done[k][i.id]=true;S.st.stars+=i.lvl}}));save();$('#mProf').classList.remove('on');renderAll();setTimeout(salvo,400)}
+ else if(a==='resume'){showForm=false;renderAll();nextCh()}
+ else if(a==='logout'){showForm=true;renderAll();scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='next')nextCh();
+ else if(a==='toEpi')$('#epi').scrollIntoView({behavior:'smooth'});
+ else if(a==='print'){try{print()}catch(e){}}
+ else if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
  else if(a==='copy')copyRes();
  else if(a==='music')setMusic(!mus);
  else if(a==='ytmin'){const b=$('#ytBox');b.style.height=b.style.height?'':'34px'}}
-document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-go]');if(!b)return;
- if(b.dataset.go){show(b.dataset.go)}
- else if(b.dataset.m){show('vMis');renderMis(b.dataset.m)}
- else if(b.dataset.buy)openEx(curM,b.dataset.buy);
- else if(b.dataset.give&&prof){const it=MS[curM].items.find(i=>i.id===b.dataset.give);S.done[curM][it.id]=true;S.st.stars+=it.lvl;save();renderMis(curM,it.id)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.buy)openEx(b.dataset.k,b.dataset.buy);
+ else if(b.dataset.give&&prof){const k=b.dataset.k,it=MS[k].items.find(i=>i.id===b.dataset.give);S.done[k][it.id]=true;S.st.stars+=it.lvl;save();updateChapter(k,it.id);renderHeader();renderEpi();if(k==='tree'||k==='gifts')updateChapter('tree')}
  else if(b.dataset.kp)kpPress(b.dataset.kp);
  else if(b.dataset.cmp)check(b.dataset.cmp);
  else if(b.hasAttribute('data-close'))b.closest('.modal').classList.remove('on');
  else if(b.dataset.act)act(b.dataset.act)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#mEx').classList.contains('on'))closeEx();document.querySelectorAll('#mPin,#mProf').forEach(m=>m.classList.remove('on'))}});
-function copyRes(){const T=total(),got=MK.reduce((a,k)=>a+gotN(k),0);const txt=[`Pregătiri de sărbători — ${S.name}${S.cls?', clasa '+S.cls:''} (${GT[S.grade||5]})`,`Stele: ${S.st.stars} din ${maxStars()}`,`Obiecte câștigate: ${got} din ${T}`,`Exerciții rezolvate: ${S.st.ok}; din prima încercare: ${S.st.first}`,...MK.map(k=>`${MS[k].t}: ${gotN(k)} din ${MS[k].items.length}`)].join('\n');
+function copyRes(){const T=total(),got=gotAll();const txt=[`Pregătiri de sărbători — ${S.name}, clasa ${CL()} (${GT[S.grade||5]})`,`Titlu: ${honor(got)}`,`Stele: ${S.st.stars} din ${maxStars()}`,`Comori câștigate: ${got} din ${T}`,`Exerciții rezolvate: ${S.st.ok}; din prima încercare: ${S.st.first}`,...MK.map(k=>`${MS[k].t}: ${gotN(k)} din ${MS[k].items.length}`)].join('\n');
  const m=$('#pCopy');try{navigator.clipboard.writeText(txt).then(()=>m.textContent='Rezultatul a fost copiat. Îl poți lipi într-un mesaj pentru profesor.',()=>{m.textContent=txt})}catch(e){m.textContent=txt}}
 
-/* ---------- ninsoarea ---------- */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(90,innerWidth/12|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:.8+Math.random()*2.4,v:.3+Math.random()*.8,w:Math.random()*6}))};rs();addEventListener('resize',rs);
- const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';for(const f of fl){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(tick)};tick()}
+/* ---------- ninsoarea (3 straturi) ---------- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(90,innerWidth/12|0)},(_,i)=>{const L=i%3;return{x:Math.random()*cv.width,y:Math.random()*cv.height,r:L===2?3.4+Math.random()*2:L?1.8+Math.random():1+Math.random()*.6,v:(L+1)*.4+Math.random()*.3,w:Math.random()*6,o:L===2?.22:L?.6:.4}})};rs();addEventListener('resize',rs);
+ const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const f of fl){cx.fillStyle=`rgba(255,250,240,${f.o})`;f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}requestAnimationFrame(tick)};tick()}
 
 /* ---------- muzica de Crăciun (melodii tradiționale, sintetizate) ---------- */
 const SONGS=[
@@ -657,7 +750,8 @@ function setMusic(on){mus=on;const ys=ytSrc(),YB=$('#ytBox');
 let musPref='1';try{musPref=localStorage.getItem('sarbatoriFractii_music')||'1'}catch(e){}
 document.addEventListener('pointerdown',function first(ev){document.removeEventListener('pointerdown',first,true);if(ev.target.closest&&ev.target.closest('#bMus'))return;if(musPref==='1'&&!mus)setTimeout(()=>{if(!mus)setMusic(true)},50)},true);
 
-renderStart();
+
+renderAll();
 }
 </script>
 </body>
