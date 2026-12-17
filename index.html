@@ -79,12 +79,12 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 @media(max-width:560px){.brand small,.top .hide-s{display:none}.top .btn{padding:7px 11px}}
 </style>
 <header class="top"><div class="in">
-<a href="#hero" class="brand"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="#140e06"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg></i><span><b class="cz">Pregătiri de sărbători</b><small id="hSub">Clasele a V-a – a VII-a</small></span></a>
+<a href="#" class="brand"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="#140e06"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg></i><span><b class="cz">Pregătiri de sărbători</b><small id="hSub">Clasele a V-a – a VII-a</small></span></a>
 <nav class="nav" id="nav" aria-label="Capitole"></nav>
 <div class="hr"><span class="pill" title="Stele câștigate">★ <b id="hStars">0</b><span style="opacity:.6">/<span id="hMax">65</span></span></span>
 <button id="bMus" class="ib off" data-act="music" aria-label="Pornește colindele" title="Colinde"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2v12.5a3 3 0 1 1-2-2.83V7.2L9 8.6z"/><path class="sl" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4"/></svg></button>
 <button class="ib hide-s" data-act="fs" aria-label="Ecran complet" title="Ecran complet (tabla interactivă)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
-<a class="btn gold sm" href="#epi">Progresul meu</a></div>
+<a class="btn gold sm" href="#progres">Progresul meu</a></div>
 </div></header>
 
 <style>
@@ -151,11 +151,17 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .won{display:block;padding:7px;border-radius:999px;font-size:11px;font-weight:800;background:#0f3328;border:1px solid rgba(244,206,116,.55);color:var(--gold)}
 .done{margin-top:18px;padding:16px;border-radius:20px;text-align:center;background:rgba(124,22,34,.35);border:1px solid rgba(244,206,116,.45)}
 .done h3{font-size:22px}
-[data-orn]{cursor:grab;touch-action:none}[data-orn]:active{cursor:grabbing}
+[data-orn]{cursor:grab;touch-action:none}
+#app section{display:none;padding-top:84px}#app section.on{display:block}
+.chnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;text-align:left}
+.tile{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(10,18,32,.8);border:1px solid rgba(244,206,116,.35);color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tile .th{aspect-ratio:16/9;position:relative;border-bottom:1px solid rgba(244,206,116,.35)}.tile .th svg{position:absolute;inset:0;width:100%;height:100%}
+.tile .tb2{padding:12px 14px;display:grid;gap:6px}.tile small{color:var(--gold);font-style:italic;font-size:16px}.tile b{font:700 20px/1.15 'Cormorant Garamond',serif;color:#fff6e3}.tile span{font-size:12px;color:var(--mut)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}[data-orn]:active{cursor:grabbing}
 </style>
 <main id="app" hidden>
 <div class="wrap" id="chs"></div>
-<div class="dv wrap"><i></i><svg width="18" height="18" viewBox="0 0 24 24" fill="#f4ce74"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg><i></i></div>
 
 <style>
 #epi{padding:0 16px}
@@ -191,7 +197,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .kpi div,.vg,.mbs div{background:#f7f1e2!important;border-color:#c49a45!important}.kpi b,.who,.nm,.mbs p span,.vg b{color:#1c1710!important}.kpi small,.who small,.msg,.mbs p{color:#524838!important}
 .sig{display:flex!important;justify-content:space-between;margin-top:40px;font-size:12px;color:#524838}.sig div{width:220px;border-top:1px solid #1c1710;padding-top:4px}}
 </style>
-<section id="epi"><div class="glass dip" id="dip">
+<section id="epi"><div class="chnav" style="max-width:1320px;margin:0 auto 14px"><a class="btn ghost sm" href="#">Toate misiunile</a></div><div class="glass dip" id="dip">
 <div class="dh2"><div><div class="cg lab">Epilog · Diplomă și fișă de progres</div><h2 class="cz gt">Progresul meu și vitrina comorilor</h2>
 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="badge">★ <span id="eTitle"></span></span><span style="font-size:12px;color:var(--mut)">Data: <b id="eDate" style="color:var(--ink)"></b></span></div></div>
 <div class="who" id="eWho"></div></div>
@@ -568,6 +574,7 @@ const CHM={tree:{lab:'Capitolul I',nar:'În casa bunicilor, lângă sobă, bradu
  gifts:{lab:'Capitolul III',nar:'La târgul de iarnă alegi câte un dar pentru fiecare om drag. Prețul fiecărui cadou este un exercițiu. Darurile ajung și sub brad.'},
  carols:{lab:'Capitolul IV',nar:'Seara pornești cu Steaua prin sat. Gazdele deschid ușa celor care rezolvă exercițiul. Atinge cerul ca să lansezi artificii!'}};
 const TL={1:'★ CLASIC',2:'★★ NOBIL',3:'★★★ REGAL'};
+const SL={tree:'bradul',table:'masa',gifts:'cadouri',carols:'colinda'};
 let showForm=false;
 const logged=()=>!!S.name&&!showForm;
 const CL=()=>{const L=(S.cls||'').replace(/^\d+/,'');return GN[S.grade||5]+(L?' '+L:'')};
@@ -580,16 +587,16 @@ function honor(n){return n>=34?'Maestru al Sărbătorilor':n>=20?'Păstrătorul 
 
 function renderHeader(){$('#hStars').textContent=S.st.stars;$('#hMax').textContent=maxStars();
  $('#hSub').textContent=logged()?`Clasa ${GN[S.grade||5]} · ${GT[S.grade||5]}`:'Clasele a V-a – a VII-a';
- $('#nav').innerHTML=logged()?MK.map((k,i)=>`<a href="#ch-${k}">${['I','II','III','IV'][i]}. ${['Bradul','Masa','Cadourile','Colinda'][i]}<span>${gotN(k)}/${MS[k].items.length}</span></a>`).join(''):''}
+ $('#nav').innerHTML=logged()?MK.map((k,i)=>`<a href="#${SL[k]}">${['I','II','III','IV'][i]}. ${['Bradul','Masa','Cadourile','Colinda'][i]}<span>${gotN(k)}/${MS[k].items.length}</span></a>`).join(''):''}
 function renderHero(){const H=$('#heroBody');
- if(logged()){H.innerHTML=`<p class="cg" style="font-size:24px;margin:0 0 6px">Bine ai venit, <b>${esc(S.name)}</b>!</p><p style="margin:0 0 20px;color:var(--mut)">Clasa ${esc(CL())} · ${GT[S.grade||5]} · ${gotAll()} din ${total()} comori câștigate</p><div class="cta"><button class="btn gold" data-act="next">${gotAll()?'Continuă misiunea':'Intră în poveste'}</button><button class="btn ghost" data-act="logout">Alt elev</button></div>`;return}
+ if(logged()){H.innerHTML=`<p class="cg" style="font-size:24px;margin:0 0 6px">Bine ai venit, <b>${esc(S.name)}</b>!</p><p style="margin:0 0 20px;color:var(--mut)">Clasa ${esc(CL())} · ${GT[S.grade||5]} · ${gotAll()} din ${total()} comori câștigate</p><div class="cta"><button class="btn gold" data-act="next">${gotAll()?'Continuă misiunea':'Intră în poveste'}</button><a class="btn" href="#progres">Progresul meu</a><button class="btn ghost" data-act="logout">Alt elev</button></div><div class="tiles">${MK.map(k=>{const g=gotN(k),n=MS[k].items.length;return `<a class="tile" href="#${SL[k]}"><span class="th">${MS[k].scene(S.done[k],{}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="tb2"><small class="cg">${CHM[k].lab}</small><b>${MS[k].t}</b><span>${g} din ${n} comori</span><span class="bar"><i style="width:${g/n*100}%"></i></span></span></a>`}).join('')}</div>`;return}
  H.innerHTML=`<form id="fStart" class="form"><div class="f2"><label>NUMELE ȘI PRENUMELE<input type="text" id="inName" required autocomplete="off" maxlength="40"></label><label>LITERA CLASEI<input type="text" id="inCls" autocomplete="off" maxlength="3" placeholder="A"></label></div>
  <div class="grd" role="radiogroup" aria-label="Clasa"><label><input type="radio" name="gr" value="5" checked><span><b>Clasa a V-a</b>Fracții ordinare</span></label><label><input type="radio" name="gr" value="6"><span><b>Clasa a VI-a</b>Numere raționale</span></label><label><input type="radio" name="gr" value="7"><span><b>Clasa a VII-a</b>Calcul algebric</span></label></div>
  <div class="cta"><button class="btn gold" type="submit">Intră în poveste</button></div></form>${S.name?`<p class="cont">Pe acest dispozitiv există progresul elevului <b>${esc(S.name)}</b>. <button class="btn ghost sm" data-act="resume">Continuă</button></p>`:''}`;
- $('#fStart').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#inName').value.trim();if(!n)return;S=blank();S.name=n;S.grade=+(document.querySelector('[name=gr]:checked')||{value:5}).value;S.cls=S.grade+$('#inCls').value.trim().toUpperCase();save();showForm=false;renderAll();setTimeout(()=>$('#ch-tree').scrollIntoView({behavior:'smooth'}),80)})}
+ $('#fStart').addEventListener('submit',ev=>{ev.preventDefault();const n=$('#inName').value.trim();if(!n)return;S=blank();S.name=n;S.grade=+(document.querySelector('[name=gr]:checked')||{value:5}).value;S.cls=S.grade+$('#inCls').value.trim().toUpperCase();save();showForm=false;renderAll();location.hash='bradul'})}
 function card(k,i){const M=MS[k],g=!!S.done[k][i.id],fr=k==='tree'?`<div class="med"><div>${M.icon(i)}</div></div>`:`<div class="arc"><div>${M.icon(i)}</div></div>`;
  return `<div class="card${g?' got':' lk'}">${fr}<div class="tl">${TL[i.lvl]}</div><div class="nm">${i.name}</div>${M.sub?`<div class="sb">${M.sub(i)}</div>`:''}<div class="cs">${g?`<span class="won">Câștigat · ${'★'.repeat(i.lvl)}</span>`:`<button class="btn sm" data-buy="${i.id}" data-k="${k}">Rezolvă exercițiul</button>${prof?`<button class="btn gold sm" data-give="${i.id}" data-k="${k}">Pune</button>`:''}`}</div></div>`}
-function buildChapters(){$('#chs').innerHTML=MK.map((k,ci)=>`<section id="ch-${k}"><div class="dv"><i></i>${STAR}<i></i></div><div class="glass chp"><div class="chh"><div><div class="cg lab">${CHM[k].lab}</div><h2 class="cz gt">${MS[k].t}</h2><p class="cg nar">${CHM[k].nar}</p></div><div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="rgba(244,206,116,.18)" stroke-width="3.5"/><circle id="rg-${k}" cx="24" cy="24" r="19" fill="none" stroke="#f4ce74" stroke-width="3.5" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg><div><b id="cn-${k}"></b><small id="cst-${k}"></small></div></div></div>
+function buildChapters(){$('#chs').innerHTML=MK.map((k,ci)=>`<section id="ch-${k}"><div class="chnav"><a class="btn ghost sm" href="#">Toate misiunile</a><span style="display:flex;gap:8px">${ci?`<a class="btn ghost sm" href="#${SL[MK[ci-1]]}">Capitolul anterior</a>`:''}${ci<3?`<a class="btn sm" href="#${SL[MK[ci+1]]}">Capitolul următor</a>`:`<a class="btn gold sm" href="#progres">Progresul meu</a>`}</span></div><div class="glass chp"><div class="chh"><div><div class="cg lab">${CHM[k].lab}</div><h2 class="cz gt">${MS[k].t}</h2><p class="cg nar">${CHM[k].nar}</p></div><div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="rgba(244,206,116,.18)" stroke-width="3.5"/><circle id="rg-${k}" cx="24" cy="24" r="19" fill="none" stroke="#f4ce74" stroke-width="3.5" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg><div><b id="cn-${k}"></b><small id="cst-${k}"></small></div></div></div>
  <div class="stage"><div class="sv" id="stg-${k}"></div>${k==='carols'?'<canvas id="fwc" aria-label="Cerul pentru artificii"></canvas>':''}</div>${k==='tree'?'<p class="tip">Podoabele câștigate se pot muta pe brad: trage-le cu mouse-ul sau cu degetul. Locul lor se păstrează.</p>':k==='carols'?'<p class="tip">Atinge cerul de deasupra satului ca să lansezi artificii.</p>':''}
  <div class="cards" id="cards-${k}"></div><div id="dn-${k}"></div></div></section>`).join('');
  MK.forEach(k=>updateChapter(k));fwSize();const c=$('#fwc');if(c)c.addEventListener('pointerdown',ev=>{const r=c.getBoundingClientRect();rocket(ev.clientX-r.left,Math.max(30,ev.clientY-r.top))})}
@@ -597,7 +604,7 @@ function updateChapter(k,pop){const M=MS[k],d=S.done[k],g=gotN(k),n=M.items.leng
  $('#stg-'+k).innerHTML=M.scene(d,{slots:true,pop,drag:k==='tree'}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
  $('#cards-'+k).innerHTML=[...M.items].sort((a,b)=>a.lvl-b.lvl).map(i=>card(k,i)).join('');
  $('#cn-'+k).textContent=`${g} / ${n}`;$('#cst-'+k).textContent=`★ ${st} / ${sm}`;$('#rg-'+k).style.strokeDashoffset=String(119.38*(1-g/n));
- const all=gotAll()===total();$('#dn-'+k).innerHTML=g===n?`<div class="done"><h3 class="cz gt">Capitol încheiat!</h3><p style="margin:6px 0 12px">${all?'Ai aprins toate miracolele de Crăciun. Deschide diploma!':'Felicitări! Treci la capitolul următor.'}</p><button class="btn gold" data-act="${all?'toEpi':'next'}">${all?'Deschide diploma':'Capitolul următor'}</button></div>`:'';
+ const all=gotAll()===total();$('#dn-'+k).innerHTML=g===n?`<div class="done"><h3 class="cz gt">Capitol încheiat!</h3><p style="margin:6px 0 12px">${all?'Ai aprins toate miracolele de Crăciun. Deschide diploma!':'Felicitări! Treci la capitolul următor.'}</p><button class="btn gold" data-act="${all?'toEpi':'next'}">${all?'Deschide diploma':'Următoarea misiune'}</button></div>`:'';
  if(k==='tree')bindDrag()}
 function bindDrag(){const svg=$('#stg-tree svg');if(!svg)return;const tg=svg.querySelector('#treeG');
  svg.querySelectorAll('[data-orn]').forEach(g=>g.addEventListener('pointerdown',ev=>{ev.preventDefault();try{g.setPointerCapture(ev.pointerId)}catch(e){}const id=g.dataset.orn;
@@ -613,8 +620,10 @@ function renderEpi(){if(!logged())return;const T=total(),got=gotAll(),acc=S.st.t
  const gr=S.grade||5,sk=S.sk||{};$('#eMbT').textContent=`Stăpânirea temelor · clasa ${GN[gr]}`;
  $('#eMb').innerHTML=Object.entries(TOPS[gr]).map(([t,l])=>{const x=sk[t]||{a:0,c:0},r=x.a?Math.round(x.c/x.a*100):0;return `<div><p>${l}<span>${x.c}/${x.a} (${r}%)</span></p><div class="bar"><i style="width:${r}%"></i></div></div>`}).join('');
  $('#eMsg').textContent=got===T?`Felicitări! Ai împodobit bradul, ai pregătit masa, ai cumpărat toate cadourile și ai colindat tot satul. Sărbători fericite!`:`Mai ai de câștigat ${T-got} comori. Continuă povestea!`}
-function renderAll(){renderHeader();renderHero();$('#app').hidden=!logged();if(logged()){buildChapters();renderEpi()}}
-function nextCh(){const k=MK.find(k=>gotN(k)<MS[k].items.length)||MK[0];$('#ch-'+k).scrollIntoView({behavior:'smooth'})}
+function renderAll(){renderHeader();renderHero();if(logged()){buildChapters();renderEpi()}route()}
+function route(){const h=location.hash.slice(1),k=MK.find(x=>SL[x]===h),pg=logged()&&(k||h==='progres');$('#hero').hidden=!!pg;$('#app').hidden=!pg;document.querySelectorAll('#app section').forEach(s=>s.classList.toggle('on',pg&&(s.id===(k?'ch-'+k:'epi'))));document.querySelectorAll('#nav a').forEach(a=>a.style.color=a.getAttribute('href')==='#'+h?'var(--gold)':'');if(k==='carols')setTimeout(fwSize,30);scrollTo(0,0)}
+addEventListener('hashchange',route);
+function nextCh(){const k=MK.find(k=>gotN(k)<MS[k].items.length)||MK[0];location.hash=SL[k]}
 
 /* ---------- artificii ---------- */
 const FW={r:[],p:[],run:false};
@@ -675,7 +684,7 @@ function check(v){if(!cur||cur.locked)return;const e=cur.ex,r=judge(e,v);
 function award(first){const{k,it}=cur;fanfare();S.done[k][it.id]=true;S.st.ok++;if(first)S.st.first++;S.st.stars+=it.lvl;save();lock();
  fb('ok',`<b>Corect!</b> ${first?'Din prima încercare! ':''}${it.name} ${MS[k].place}. +${it.lvl} ${it.lvl===1?'stea':'stele'}.<details style="margin-top:6px"><summary>Vezi rezolvarea</summary>${solH(cur.ex)}</details>`);
  $('#exB').innerHTML=`<button class="btn gold" data-act="cont">Continuă</button>`;cur.won=true}
-function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won){const k=cur.k,id=cur.it.id;updateChapter(k,id);renderHeader();renderEpi();if(k==='carols'&&(gotN('carols')===MS.carols.items.length||id==='c6'))setTimeout(salvo,300);else if(k==='carols')setTimeout(()=>{const c=$('#fwc');if(c){const r=c.getBoundingClientRect();rocket(r.width*(.3+Math.random()*.4),r.height*.2)}},300)}cur=null}
+function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won){const k=cur.k,id=cur.it.id;updateChapter(k,id);renderHeader();renderHero();renderEpi();if(k==='carols'&&(gotN('carols')===MS.carols.items.length||id==='c6'))setTimeout(salvo,300);else if(k==='carols')setTimeout(()=>{const c=$('#fwc');if(c){const r=c.getBoundingClientRect();rocket(r.width*(.3+Math.random()*.4),r.height*.2)}},300)}cur=null}
 
 /* ---------- evenimente ---------- */
 $('#fPin').addEventListener('submit',ev=>{ev.preventDefault();/*pin*/const ph=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};if(ph('sarb#'+$('#inPin').value)===2346226292){prof=true;$('#mPin').classList.remove('on');if(logged())MK.forEach(k=>updateChapter(k));$('#bProf').textContent='Setări profesor';openProf()}else $('#pinMsg').textContent='PIN greșit.';$('#inPin').value=''});
@@ -694,9 +703,9 @@ function act(a){
  else if(a==='reset'){const n=S.name,c=S.cls,g=S.grade;S=blank();S.name=n;S.cls=c;S.grade=g;save();$('#mProf').classList.remove('on');renderAll()}
  else if(a==='unlockAll'&&prof){MK.forEach(k=>MS[k].items.forEach(i=>{if(!S.done[k][i.id]){S.done[k][i.id]=true;S.st.stars+=i.lvl}}));save();$('#mProf').classList.remove('on');renderAll();setTimeout(salvo,400)}
  else if(a==='resume'){showForm=false;renderAll();nextCh()}
- else if(a==='logout'){showForm=true;renderAll();scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='logout'){showForm=true;location.hash='';renderAll()}
  else if(a==='next')nextCh();
- else if(a==='toEpi')$('#epi').scrollIntoView({behavior:'smooth'});
+ else if(a==='toEpi')location.hash='progres';
  else if(a==='print'){try{print()}catch(e){}}
  else if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
  else if(a==='copy')copyRes();
