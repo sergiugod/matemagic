@@ -117,7 +117,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 <div class="hcard glass"><div class="tag">POVESTE INTERACTIVĂ · CLASELE V–VII</div>
 <h1 class="cz gt">Pregătiri de sărbători</h1>
 <p class="lead cg">O poveste de Crăciun în care fiecare exercițiu rezolvat corect aprinde un miracol.</p>
-<div class="pills"><span>4 capitole de poveste</span><span>34 de comori</span><span>Diplomă la final</span></div>
+<div class="pills"><span>4 capitole de poveste</span><span>48 de comori · 12 pentru fiecare lună a anului</span><span>Diplomă la final</span></div>
 <div id="heroBody"></div></div>
 </section>
 
@@ -165,6 +165,29 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 
 <style>
 #epi{padding:0 16px}
+.roy{position:relative;max-width:1120px;margin:0 auto 26px;aspect-ratio:297/210;container-type:inline-size;border-radius:4px;overflow:hidden;color:#3a2410;text-align:center;background:radial-gradient(ellipse at 50% 45%,#fdf6e0 0%,#f4e4bb 55%,#dcc08a 88%,#c9a66a 100%);box-shadow:0 30px 70px -20px #000,0 0 0 1px #8a6420}
+.roy::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(160,110,40,.08),transparent 40%),radial-gradient(circle at 80% 70%,rgba(160,110,40,.1),transparent 45%);pointer-events:none}
+.roy .f1{position:absolute;inset:2.2cqw;border:.5cqw solid #a8781f;border-radius:.6cqw}
+.roy .f2{position:absolute;inset:3.3cqw;border:.16cqw solid #a8781f}
+.roy .emb{position:absolute;left:14cqw;right:14cqw;height:1.5cqw;background:var(--emb) repeat-x left center/auto 100%;opacity:.85}
+.roy .co{position:absolute;width:11cqw;height:11cqw}
+.roy .in{position:absolute;inset:6.5cqw 9cqw 5cqw;display:flex;flex-direction:column;align-items:center}
+.roy .crown{width:8cqw;height:5.4cqw;margin-top:-.6cqw}
+.roy h2{font:900 5.2cqw/1 'Cinzel Decorative',Georgia,serif;color:#7c1622;letter-spacing:.06em;margin:.4cqw 0 0;text-shadow:0 .1cqw 0 #f6d98a}
+.roy .s1{font:italic 600 1.9cqw/1.2 'Cormorant Garamond',Georgia,serif;color:#6b4a1c;margin:.5cqw 0 1.3cqw}
+.roy .s2{font:italic 600 1.75cqw/1.3 'Cormorant Garamond',Georgia,serif;margin:0}
+.roy .nm2{font:italic 700 4.8cqw/1.1 'Cormorant Garamond',Georgia,serif;color:#7c1622;margin:.5cqw 0 0;padding:0 3cqw .3cqw;border-bottom:.15cqw solid #a8781f}
+.roy .cl{font:600 1.35cqw 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#6b4a1c;margin:.6cqw 0 1cqw}
+.roy .dd{font:600 1.7cqw/1.38 'Cormorant Garamond',Georgia,serif;max-width:68cqw;margin:0}
+.roy .tt{font:700 2.5cqw/1.2 'Cinzel Decorative',Georgia,serif;color:#8a5e14;margin:.5cqw 0 1cqw}
+.roy .em{display:flex;gap:2.2cqw;justify-content:center}
+.roy .em div{display:flex;flex-direction:column;align-items:center;font:700 1.25cqw 'Plus Jakarta Sans',sans-serif;color:#5a3a14}
+.roy .em span{width:5.4cqw;height:5.4cqw;border-radius:50%;border:.25cqw solid #a8781f;background:radial-gradient(circle at 50% 35%,#203a55,#0b1626);display:grid;place-items:center;margin-bottom:.3cqw}.roy .em span svg{width:82%;height:82%}
+.roy .bt{position:absolute;left:9cqw;right:9cqw;bottom:6.2cqw;display:flex;justify-content:space-between;align-items:flex-end}
+.roy .sg{width:22cqw;font:600 1.25cqw/1.3 'Plus Jakarta Sans',sans-serif;color:#5a3a14}.roy .sg b{display:block;font:italic 700 2.4cqw/1 'Cormorant Garamond',serif;color:#3a2410;border-bottom:.12cqw solid #5a3a14;padding-bottom:.4cqw;margin-bottom:.4cqw}
+.roy .seal{width:9cqw;height:10.6cqw;margin-bottom:-1.8cqw}
+.roy .dt{position:absolute;left:0;right:0;bottom:2.4cqw;font:italic 600 1.3cqw 'Cormorant Garamond',serif;color:#6b4a1c}
+
 .dip{max-width:1320px;margin:0 auto;padding:clamp(18px,4vw,44px)}
 .dh2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(244,206,116,.3)}
 .dh2 h2{font-size:clamp(24px,4vw,42px);margin-top:4px}
@@ -191,14 +214,12 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .msg{font-size:15px;color:var(--mut);margin:14px 0 0}
 .sig{display:none}
 @media(max-width:860px){.eg,.mbs,.vit{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.who{text-align:left}}
-@media print{body{background:#fff!important;color:#1c1710!important}#snow,.top,#hero,#chs,.dv,footer,.modal,#ytBox,#musT,.da{display:none!important}
-#app{display:block!important}.dip{background:#fffdf7!important;color:#1c1710!important;border:8px double #c49a45!important;box-shadow:none!important;backdrop-filter:none!important}
-.gt{color:#7c1622!important;-webkit-text-fill-color:#7c1622!important;background:none!important;filter:none!important}
-.kpi div,.vg,.mbs div{background:#f7f1e2!important;border-color:#c49a45!important}.kpi b,.who,.nm,.mbs p span,.vg b{color:#1c1710!important}.kpi small,.who small,.msg,.mbs p{color:#524838!important}
-.sig{display:flex!important;justify-content:space-between;margin-top:40px;font-size:12px;color:#524838}.sig div{width:220px;border-top:1px solid #1c1710;padding-top:4px}}
+@page{size:A4 landscape;margin:0}
+@media print{html,body{background:#fff!important;margin:0;height:auto}.top,#hero,#chs,#epi .chnav,#dip,footer,.modal,#snow,#ytBox,#musT{display:none!important}#app,#epi{display:block!important;padding:0!important}#royal{width:297mm;height:209mm;max-width:none;margin:0;box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-inside:avoid}}
 </style>
-<section id="epi"><div class="chnav" style="max-width:1320px;margin:0 auto 14px"><a class="btn ghost sm" href="#">Toate misiunile</a></div><div class="glass dip" id="dip">
-<div class="dh2"><div><div class="cg lab">Epilog · Diplomă și fișă de progres</div><h2 class="cz gt">Progresul meu și vitrina comorilor</h2>
+<section id="epi"><div class="chnav" style="max-width:1320px;margin:0 auto 14px"><a class="btn ghost sm" href="#">Toate misiunile</a></div><div class="roy" id="royal"></div>
+<div class="glass dip" id="dip">
+<div class="dh2"><div><div class="cg lab">Fișa de progres</div><h2 class="cz gt">Progresul meu și vitrina comorilor</h2>
 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="badge">★ <span id="eTitle"></span></span><span style="font-size:12px;color:var(--mut)">Data: <b id="eDate" style="color:var(--ink)"></b></span></div></div>
 <div class="who" id="eWho"></div></div>
 <div class="kpi" id="eKpi"></div>
@@ -206,7 +227,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 <div class="mb"><h3 id="eMbT">Stăpânirea temelor</h3><div class="mbs" id="eMb"></div></div>
 <p class="msg" id="eMsg"></p>
 <div class="sig"><div>Semnătura profesorului</div><div>Data acordării</div></div>
-<div class="da"><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="print">Tipărește diploma (A4)</button><button class="btn" data-act="copy">Copiază rezultatul</button></div><button class="btn ghost sm" data-act="logout">Alt elev</button></div>
+<div class="da"><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn gold" data-act="print">Tipărește Diploma Regală (o pagină A4)</button><button class="btn" data-act="copy">Copiază rezultatul</button></div><button class="btn ghost sm" data-act="logout">Alt elev</button></div>
 <p id="pCopy" class="msg"></p>
 </div></section>
 </main>
@@ -348,25 +369,33 @@ const DISH={
  sarmale:()=>{let r='';[[-22,-8],[-8,-10],[6,-9],[20,-8],[-15,-13],[0,-15],[14,-14]].forEach(([x,y])=>r+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="5.5" fill="#a9a043" stroke="#5f5a1c"/><path d="M${x-5} ${y}q5-3 10 0" stroke="#5f5a1c" fill="none" opacity=".7"/>`);return `<ellipse cy="-8" rx="37" ry="10" fill="#3a1c0c"/>${r}<ellipse cx="6" cy="-17" rx="7" ry="3" fill="#fff"/><path d="M-38-8Q-42 30-20 34H20Q42 30 38-8Q0 4-38-8z" fill="url(#gClay)"/><path d="M-36 6q36 12 72 0" stroke="#fbf5ea" stroke-width="2.4" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/><path d="M-38 0h-8M38 0h8" stroke="#8a3e18" stroke-width="5" stroke-linecap="round"/><path d="M-10-26q-5-6 0-12M6-26q-5-6 0-12" stroke="#fff" opacity=".6" fill="none" stroke-width="2"/>`},
  racituri:()=>`<ellipse cy="9" rx="44" ry="15" fill="#fff" stroke="#b3262b" stroke-width="2.4"/><ellipse cy="7" rx="35" ry="10" fill="#e7b04f" opacity=".85"/><ellipse cx="-12" cy="6" rx="9" ry="4" fill="#9b5a3a" opacity=".85"/><ellipse cx="10" cy="9" rx="10" ry="4" fill="#9b5a3a" opacity=".85"/><circle cx="-2" cy="2" r="3.5" fill="#f08a2a" stroke="#c45f10"/><circle cx="20" cy="3" r="3" fill="#f08a2a" stroke="#c45f10"/><path d="M-22 2l4 3M-18 1l-2 4" stroke="#3f8f4f" stroke-width="2"/><path d="M-40 10l4 4-4 4M40 10l-4 4 4 4" stroke="#b3262b" fill="none"/><ellipse cx="-16" cy="2" rx="8" ry="2" fill="#fff" opacity=".4"/>`,
  cozonac:()=>`<rect x="-46" y="20" width="92" height="8" rx="3" fill="url(#gWood)"/><path d="M-42 20V0Q-42-8-34-10Q-10-30 14-10Q22-8 22 0V20z" fill="url(#gBread)" stroke="#7a3e10" stroke-width="1.4"/><path d="M-34-6q6 3 12 0m4-4q6 3 12 0" stroke="#fff" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><rect x="24" y="-6" width="22" height="26" rx="4" fill="#f6dfa6" stroke="#a8641e" stroke-width="3"/><path d="M35 7m-1.5 0a1.5 1.5 0 1 1 3 0a3.5 3.5 0 1 1-7 0a5.5 5.5 0 1 1 11 0a7 7 0 0 1-6 7" stroke="#6b3a17" stroke-width="1.6" fill="none"/>`,
+ covrigi:()=>plate()+[[-16,-2],[14,-4],[0,-14]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-12 6C-24-6-10-16 0-4C10-16 24-6 12 6C5 12-5 12-12 6zM-6 3L6-7M6 3L-6-7" fill="none" stroke="#7a3e10" stroke-width="7" stroke-linecap="round"/><path d="M-12 6C-24-6-10-16 0-4C10-16 24-6 12 6C5 12-5 12-12 6zM-6 3L6-7M6 3L-6-7" fill="none" stroke="#d38d32" stroke-width="4.5" stroke-linecap="round"/><circle cx="-8" cy="-4" r="1" fill="#fff6d8"/><circle cx="9" cy="-3" r="1" fill="#fff6d8"/><circle cx="0" cy="7" r="1" fill="#fff6d8"/></g>`).join(''),
+ parjoale:()=>plate()+[[-20,2],[0,-4],[20,2],[0,8]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="#7a3e14" stroke="#4a220a"/><path d="M${x-7} ${y-2}h14M${x-6} ${y+2}h12" stroke="#3a1a08" opacity=".7"/>`).join('')+`<path d="M-30-4l6-6 4 6M26-6l5-6 3 6" stroke="#3f8f4f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ friptura:()=>`<ellipse cy="14" rx="48" ry="15" fill="#c9d3e2"/><ellipse cy="11" rx="48" ry="15" fill="#fff" stroke="#2457a8" stroke-width="2.5"/><ellipse cy="2" rx="28" ry="14" fill="url(#gBread)" stroke="#6b3410" stroke-width="1.5"/><path d="M-18-4q18-10 36 0M-20 4q20-8 40 0" stroke="#8a4c12" stroke-width="2" fill="none"/><circle cx="-34" cy="10" r="6" fill="#f2c25a" stroke="#b5822a"/><circle cx="34" cy="10" r="6" fill="#f2c25a" stroke="#b5822a"/><path d="M-8-14l4 6M0-15v7M8-14l-4 6" stroke="#2f7a4c" stroke-width="2.5" stroke-linecap="round"/>`,
+ julfa:()=>`<ellipse cy="16" rx="44" ry="13" fill="#c9d3e2"/><ellipse cy="13" rx="44" ry="13" fill="#fff" stroke="#b3262b" stroke-width="2"/>${[8,3,-2,-7,-12].map((y,i)=>`<ellipse cy="${y}" rx="${32-i}" ry="9" fill="${i%2?'#e8c98a':'#d9b26a'}" stroke="#a8742a"/>`).join('')}<ellipse cy="-14" rx="26" ry="7" fill="#5a3214"/><path d="M-20-12q2 10-2 14M4-10q2 9-1 12M18-12q2 8 0 11" stroke="#5a3214" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-8" cy="-16" r="1.4" fill="#d9b26a"/><circle cx="8" cy="-15" r="1.4" fill="#d9b26a"/>`,
  colac:()=>{const L=[];for(let k=0;k<16;k++){const a=k*Math.PI/8,x=33*Math.cos(a),y=17*Math.sin(a);L.push({y,s:`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="12" ry="8" transform="rotate(${(k*22.5+60).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#gBread)" stroke="#7a3e10" stroke-width=".9"/>`})}L.sort((a,b)=>a.y-b.y);return `<rect x="-52" y="8" width="104" height="18" rx="2" fill="url(#pEmbW)"/><path d="M-52 8h104M-52 26h104" stroke="#b3262b" stroke-width="2"/>${L.filter(l=>l.y<0).map(l=>l.s).join('')}<rect x="-3" y="-30" width="6" height="26" rx="1.5" fill="#fff6dd" stroke="#d6c39a"/><ellipse cy="-35" rx="3.2" ry="6" fill="#ffcc4d" filter="url(#fGlow)"/>${L.filter(l=>l.y>=0).map(l=>l.s).join('')}`}};
 const TABLE=[
- {id:'nuci',name:'Bol cu nuci',lvl:1,x:112,y:272},{id:'mere',name:'Mere coapte',lvl:1,x:400,y:274},{id:'uzvar',name:'Ulcior cu uzvar',lvl:1,x:520,y:148},
- {id:'placinta',name:'Plăcinte cu varză',lvl:2,x:212,y:150},{id:'sarmale',name:'Oală cu sarmale',lvl:2,x:92,y:150},{id:'racituri',name:'Răcituri',lvl:2,x:210,y:272},
- {id:'cozonac',name:'Cozonac cu nucă',lvl:3,x:390,y:150},{id:'colac',name:'Colacul de Crăciun',lvl:3,x:300,y:208}];
+ {id:'nuci',name:'Bol cu nuci',lvl:1},{id:'mere',name:'Mere coapte',lvl:1},{id:'uzvar',name:'Ulcior cu uzvar',lvl:1},{id:'covrigi',name:'Covrigi cu susan',lvl:1},
+ {id:'placinta',name:'Plăcinte cu varză',lvl:2},{id:'sarmale',name:'Oală cu sarmale',lvl:2},{id:'racituri',name:'Răcituri',lvl:2},{id:'parjoale',name:'Pârjoale moldovenești',lvl:2},
+ {id:'cozonac',name:'Cozonac cu nucă',lvl:3},{id:'colac',name:'Colacul de Crăciun',lvl:3},{id:'friptura',name:'Friptură la cuptor',lvl:3},{id:'julfa',name:'Turte de Ajun (julfa)',lvl:3}];
 
 const iconTable=t=>`<svg viewBox="-52 -46 104 84">${DISH[t.id]()}</svg>`;
 
 /* cadouri */
 function box(w,h,c,rb,emb){const x=-w/2;return `<ellipse cy="2" rx="${w/2+6}" ry="5" fill="#0003"/><rect x="${x}" y="${-h}" width="${w}" height="${h}" rx="3" fill="${c}"/>${emb?`<rect x="${x}" y="${-h}" width="${w}" height="${h}" fill="url(#pEmb)" opacity=".8"/>`:''}<rect x="${x}" y="${-h}" width="${w}" height="${h}" fill="url(#gShade)"/><rect x="${x-4}" y="${-h-10}" width="${w+8}" height="12" rx="3" fill="${c}"/>${emb?`<rect x="${x-4}" y="${-h-10}" width="${w+8}" height="12" fill="url(#pEmb)" opacity=".8"/>`:''}<rect x="${x-4}" y="${-h-10}" width="${w+8}" height="12" rx="3" fill="url(#gShade)"/><rect x="-4.5" y="${-h-10}" width="9" height="${h+10}" fill="${rb}"/><rect x="${x-4}" y="${-h-6}" width="${w+8}" height="5" fill="${rb}" opacity=".9"/><path d="M0 ${-h-10}C-16 ${-h-28}-22 ${-h-10}-4 ${-h-9}M0 ${-h-10}C16 ${-h-28} 22 ${-h-10} 4 ${-h-9}" fill="${rb}" stroke="#0004"/><path d="M-2 ${-h-9}l-8 12M2 ${-h-9}l8 12" stroke="${rb}" stroke-width="3"/><circle cy="${-h-10}" r="4" fill="${rb}" stroke="#0004"/>`}
 const GIFTS=[
- {id:'felicitare',name:'Felicitare pictată',for:'doamna învățătoare',lvl:1,c:'#c42b2b',r:'#f3cb6b',x:55},
- {id:'carte',name:'Carte de povești',for:'prietenul meu',lvl:1,c:'#2457a8',r:'#fbf5ea',x:120},
- {id:'manusi',name:'Mănuși de lână',for:'tata',lvl:1,c:'#1e7a4c',r:'#f3cb6b',x:578},
- {id:'caciula',name:'Căciulă de iarnă',for:'bunelul',lvl:2,c:'#7a3e12',r:'#c42b2b',x:190},
- {id:'sanie',name:'Sănioară de lemn',for:'frățiorul',lvl:2,c:'#d9a441',r:'#b3262b',x:450},
- {id:'papusa',name:'Păpușă din pănușă',for:'surioara',lvl:2,c:'#7c2a6a',r:'#f3cb6b',x:520},
- {id:'sal',name:'Șal brodat',for:'mama',lvl:3,c:'#9b1b1e',r:'#f3cb6b',e:1,x:365},
- {id:'ie',name:'Ie cusută cu motive populare',for:'bunica',lvl:3,c:'#fbf5ea',r:'#b3262b',e:1,x:275}];
+ {id:'felicitare',name:'Felicitare pictată',for:'doamna învățătoare',lvl:1,c:'#c42b2b',r:'#f3cb6b'},
+ {id:'carte',name:'Carte de povești',for:'prietenul meu',lvl:1,c:'#2457a8',r:'#fbf5ea'},
+ {id:'manusi',name:'Mănuși de lână',for:'tata',lvl:1,c:'#1e7a4c',r:'#f3cb6b'},
+ {id:'bomboane',name:'Cutie cu bomboane',for:'colegul de bancă',lvl:1,c:'#e07a2a',r:'#fbf5ea'},
+ {id:'caciula',name:'Căciulă de iarnă',for:'bunelul',lvl:2,c:'#7a3e12',r:'#c42b2b'},
+ {id:'sanie',name:'Sănioară de lemn',for:'frățiorul',lvl:2,c:'#d9a441',r:'#b3262b'},
+ {id:'papusa',name:'Păpușă din pănușă',for:'surioara',lvl:2,c:'#7c2a6a',r:'#f3cb6b'},
+ {id:'creioane',name:'Set de creioane colorate',for:'verișorul',lvl:2,c:'#2a8a8a',r:'#f3cb6b'},
+ {id:'sal',name:'Șal brodat',for:'mama',lvl:3,c:'#9b1b1e',r:'#f3cb6b',e:1},
+ {id:'ie',name:'Ie cusută cu motive populare',for:'bunica',lvl:3,c:'#fbf5ea',r:'#b3262b',e:1},
+ {id:'vaza',name:'Vază pictată de mână',for:'nașa',lvl:3,c:'#1f3f8a',r:'#f3cb6b',e:1},
+ {id:'felinar',name:'Felinar sculptat în lemn',for:'vecinul Ion',lvl:3,c:'#5a3214',r:'#f3cb6b',e:1}];
 const GS={1:[44,38],2:[56,50],3:[72,62]};
 
 const iconGift=g=>{const[w,h]=GS[g.lvl];return `<svg viewBox="-46 -86 92 92">${box(w,h,g.c,g.r,g.e)}</svg>`};
@@ -375,9 +404,15 @@ const iconGift=g=>{const[w,h]=GS[g.lvl];return `<svg viewBox="-46 -86 92 92">${b
 const HOUSES=[
  {id:'c1',name:'Casa vecinului',gift:'5 nuci și un măr',lvl:1,w:'#f4efe6',r:'#8e2a1c'},
  {id:'c2',name:'Casa nașilor',gift:'un covrig și bomboane',lvl:1,w:'#dfeaf7',r:'#5a4630'},
+ {id:'c7',name:'Casa morarului',gift:'doi covrigi calzi',lvl:1,w:'#f7e9d2',r:'#5a4630'},
+ {id:'c8',name:'Casa fierarului',gift:'trei mere roșii',lvl:1,w:'#f4efe6',r:'#8e2a1c'},
  {id:'c3',name:'Casa prietenului',gift:'un colăcel împletit',lvl:2,w:'#f4efe6',r:'#5a4630'},
  {id:'c4',name:'Casa doamnei învățătoare',gift:'o turtă dulce',lvl:2,w:'#f7e9d2',r:'#8e2a1c'},
+ {id:'c9',name:'Casa preotului',gift:'un colac și o lumânare',lvl:2,w:'#dfeaf7',r:'#8e2a1c'},
+ {id:'c10',name:'Casa primarului',gift:'o pungă cu bomboane',lvl:2,w:'#f4efe6',r:'#5a4630'},
  {id:'c5',name:'Casa de la marginea satului',gift:'o pungă cu nuci și mere',lvl:3,w:'#dfeaf7',r:'#8e2a1c'},
+ {id:'c11',name:'Casa de lângă biserică',gift:'nuci și un colăcel',lvl:3,w:'#f7e9d2',r:'#5a4630'},
+ {id:'c12',name:'Casa de pe deal',gift:'o oală cu miere',lvl:3,w:'#dfeaf7',r:'#5a4630'},
  {id:'c6',name:'Casa bunicilor',gift:'un colac mare de Crăciun',lvl:3,w:'#f4efe6',r:'#5a4630'}];
 function house(x,v,h){return `${v?`<circle cx="${x}" cy="200" r="46" fill="url(#gGlow)" opacity=".45"/><path d="M${x+28} 140q-8-12 4-22q8-10-2-20" stroke="#fff" stroke-width="5" opacity=".35" fill="none" stroke-linecap="round"/>`:''}<rect x="${x+20}" y="132" width="10" height="24" fill="#7a3e12"/><rect x="${x-38}" y="170" width="76" height="60" fill="${h.w}"/><path d="M${x-38} 220h76" stroke="#2457a8" stroke-width="3"/><path d="M${x-48} 173L${x} 128L${x+48} 173z" fill="${h.r}"/><path d="M${x-48} 173L${x} 128L${x+48} 173" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round"/>${[-24,10].map(dx=>`<rect x="${x+dx}" y="182" width="14" height="17" fill="${v?'#ffd56a':'#26324f'}" stroke="#2457a8" stroke-width="3"/><path d="M${x+dx+7} 182v17M${x+dx} 190.5h14" stroke="#2457a8" stroke-width="1.5"/>`).join('')}<rect x="${x-6}" y="203" width="12" height="27" fill="#6b3a17" stroke="#2457a8" stroke-width="2"/>${v?`<path transform="translate(${x} 110)" d="${star8(11,5)}" fill="url(#gGold)" filter="url(#fGlow)"/>`:''}`}
 const HX=[55,153,251,349,447,545];
@@ -542,17 +577,17 @@ function sceneTree(d,o={}){const P=o.pos||S.pos||{};let s=PH('brad.jpg','Bradul 
  if(d.ghirlanda)s+=`<g class="${o.pop==='ghirlanda'?'pop':''}">${garland()}</g>`;
  TREE.forEach(t=>{if(t.x===undefined)return;const p=P[t.id]||[t.x,t.y];if(d[t.id])s+=`<g transform="translate(${p[0]} ${p[1]})"${o.drag?` data-orn="${t.id}"`:''}><g class="${o.pop===t.id?'pop':''}">${orn(t.k,t.c)}</g></g>`;else if(o.slots)s+=t.k==='star'?`<path transform="translate(200 38)" d="${star8(24,11)}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`:`<circle cx="${t.x}" cy="${t.y}" r="${t.k==='painted'?18:13}" fill="rgba(0,0,0,.25)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/>`});
  s+=`</g>`;const gd=S.done&&S.done.gifts?GIFTS.filter(g=>S.done.gifts[g.id]):[];
- gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790][i],y=[505,505,522,522,526,528,510,510][i];s+=`<g transform="translate(${x} ${y}) scale(.6)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
+ gd.forEach((g,i)=>{const x=[540,710,500,750,590,660,460,790,620,420,830,700][i],y=[505,505,522,522,526,528,510,510,534,524,524,535][i];s+=`<g transform="translate(${x} ${y}) scale(.6)">${box(GS[g.lvl][0],GS[g.lvl][1],g.c,g.r,g.e)}</g>`});
  return s+'</svg>'}
-const TPOS={placinta:[220,440],sarmale:[450,440],cozonac:[690,445],uzvar:[880,415],racituri:[110,505],nuci:[330,508],colac:[560,500],mere:[790,505]};
+const TPOS={placinta:[150,432],sarmale:[300,432],covrigi:[450,432],parjoale:[600,432],cozonac:[750,436],uzvar:[890,410],racituri:[90,505],nuci:[230,508],julfa:[370,505],colac:[510,502],friptura:[650,505],mere:[790,505]};
 function sceneTable(d,o={}){let s=PH('masa.jpg','Masa de Crăciun');
- TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(1.15)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+16}" rx="48" ry="14" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
+ TABLE.forEach(t=>{const[x,y]=TPOS[t.id];if(d[t.id])s+=`<g transform="translate(${x} ${y}) scale(.98)"><ellipse cy="20" rx="48" ry="9" fill="#000" opacity=".35"/><g class="${o.pop===t.id?'pop':''}">${DISH[t.id]()}</g></g>`;else if(o.slots)s+=`<ellipse cx="${x}" cy="${y+16}" rx="48" ry="14" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.8" stroke-dasharray="5 5"/>`});
  return s+'</svg>'}
-const GPOS=[[520,468],[600,468],[680,468],[760,468],[470,530],[570,530],[670,530],[770,530]];
+const GPOS=[[540,450],[610,450],[680,450],[750,450],[500,494],[590,494],[680,494],[770,494],[470,540],[580,540],[690,540],[800,540]];
 function sceneGifts(d,o={}){let s=PH('cadouri.jpg','Magazinul de cadouri');
- GIFTS.forEach((g,i)=>{const[w,h]=GS[g.lvl],[x,y]=GPOS[i];if(d[g.id])s+=`<g transform="translate(${x} ${y}) scale(1.05)"><g class="${o.pop===g.id?'pop':''}">${box(w,h,g.c,g.r,g.e)}</g></g>`;else if(o.slots)s+=`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="4 4"/>`});
+ GIFTS.forEach((g,i)=>{const[w,h]=GS[g.lvl],[x,y]=GPOS[i];if(d[g.id])s+=`<g transform="translate(${x} ${y}) scale(.86)"><g class="${o.pop===g.id?'pop':''}">${box(w,h,g.c,g.r,g.e)}</g></g>`;else if(o.slots)s+=`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="4" fill="rgba(0,0,0,.3)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="4 4"/>`});
  return s+'</svg>'}
-const HPOS=[[210,330],[268,300],[520,305],[598,292],[715,300],[848,335]];
+const HPOS=[[205,345],[262,318],[322,312],[380,292],[468,305],[522,322],[598,305],[715,305],[795,318],[852,340],[930,325],[838,262]];
 function sceneCarols(d,o={}){let s=PH('colinda.jpg','Satul noaptea');
  HOUSES.forEach((h,i)=>{const[x,y]=HPOS[i];if(d[h.id])s+=`<g class="${o.pop===h.id?'pop':''}"><circle cx="${x}" cy="${y+14}" r="38" fill="url(#gGlow)" opacity=".75"/><path transform="translate(${x} ${y-24})" d="${star8(15,6.5)}" fill="url(#gGold)" stroke="#8a5e14" filter="url(#fGlow)"/></g>`;else if(o.slots)s+=`<g><circle cx="${x}" cy="${y-24}" r="14" fill="rgba(0,0,0,.45)" stroke="#f4ce74" stroke-width="1.6" stroke-dasharray="3 3"/><text x="${x}" y="${y-19}" text-anchor="middle" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" fill="#f4ce74">${i+1}</text></g>`});
  return s+'</svg>'}
@@ -571,7 +606,7 @@ const maxStars=()=>MK.reduce((a,k)=>a+MS[k].items.reduce((b,i)=>b+i.lvl,0),0);
 const gotN=k=>MS[k].items.filter(i=>S.done[k][i.id]).length;
 const gotAll=()=>MK.reduce((a,k)=>a+gotN(k),0);
 const STAR=`<svg width="16" height="16" viewBox="0 0 24 24" fill="#f4ce74"><path d="M12 1l2.8 7.6L22 11.5l-7.2 2.9L12 22l-2.8-7.6L2 11.5l7.2-2.9z"/></svg>`;
-function honor(n){return n>=34?'Maestru al Sărbătorilor':n>=20?'Păstrătorul Tradițiilor':n>=10?'Călătorul Stelelor':'Ucenicul Fulgilor'}
+function honor(n){return n>=48?'Maestru al Sărbătorilor':n>=30?'Păstrătorul Tradițiilor':n>=15?'Călătorul Stelelor':'Ucenicul Fulgilor'}
 
 function renderHeader(){$('#hStars').textContent=S.st.stars;$('#hMax').textContent=maxStars();
  $('#hSub').textContent=logged()?`Clasa ${GN[S.grade||5]} · ${GT[S.grade||5]}`:'Clasele a V-a – a VII-a';
@@ -599,7 +634,21 @@ function bindDrag(){const svg=$('#stg-tree svg');if(!svg)return;const tg=svg.que
   const mv=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(tg.getScreenCTM().inverse());const x=Math.max(20,Math.min(380,p.x)),y=Math.max(30,Math.min(470,p.y));g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);(S.pos=S.pos||{})[id]=[+x.toFixed(1),+y.toFixed(1)]};
   const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);save();renderEpi();chime(1568)};
   g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}))}
-function renderEpi(){if(!logged())return;const T=total(),got=gotAll(),acc=S.st.tries?Math.round(S.st.ok/S.st.tries*100):100;
+
+const CORNER=`<svg viewBox="0 0 100 100" fill="none" stroke="#a8781f" stroke-width="2.2" stroke-linecap="round"><path d="M6 94V46Q6 6 46 6H94"/><path d="M16 84V50Q16 16 50 16H84" stroke-width="1.2"/><path d="M26 70q2-30 30-40q-16 14-10 26q-12-6-20 14z" fill="#c9962e" stroke="none"/><circle cx="58" cy="28" r="5"/><circle cx="28" cy="58" r="5"/><path d="M58 28q12-6 20 2M28 58q-6 12 2 20"/><path transform="translate(11 11)" d="M0-8L2 0 0 8-2 0zM-8 0L0 2 8 0 0-2z" fill="#7c1622" stroke="none"/></svg>`;
+const CROWN=`<svg viewBox="0 0 120 80"><defs><linearGradient id="gCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e0ad48"/><stop offset="1" stop-color="#8a5e14"/></linearGradient></defs><path d="M10 66L4 22l28 20 28-36 28 36 28-20-6 44z" fill="url(#gCr)" stroke="#7a5410" stroke-width="2"/><rect x="10" y="62" width="100" height="12" rx="3" fill="url(#gCr)" stroke="#7a5410" stroke-width="2"/><circle cx="4" cy="22" r="5" fill="#e0ad48"/><circle cx="60" cy="6" r="6" fill="#e0ad48"/><circle cx="116" cy="22" r="5" fill="#e0ad48"/><circle cx="60" cy="40" r="7" fill="#b3262b" stroke="#fff2b8" stroke-width="2"/><circle cx="32" cy="50" r="5" fill="#2463c4"/><circle cx="88" cy="50" r="5" fill="#1e8452"/><circle cx="35" cy="68" r="3" fill="#b3262b"/><circle cx="60" cy="68" r="3" fill="#2463c4"/><circle cx="85" cy="68" r="3" fill="#b3262b"/></svg>`;
+function SEAL(){let p='';for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=i%2?40:44;p+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)}return `<svg viewBox="0 0 100 118"><defs><radialGradient id="gSeal" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d23a3f"/><stop offset=".6" stop-color="#9b1b1e"/><stop offset="1" stop-color="#5e0d10"/></radialGradient></defs><path d="M34 80l-8 36 14-8 8 10 4-36zM66 80l8 36-14-8-8 10-4-36z" fill="#7c1622"/><path d="${p}Z" fill="url(#gSeal)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#f3cb6b" stroke-width="1.5" opacity=".8"/><path transform="translate(50 50)" d="${star8(22,9)}" fill="#f3cb6b"/><circle cx="50" cy="50" r="5" fill="#9b1b1e"/></svg>`}
+function renderRoyal(){const got=gotAll(),T=total(),gr=S.grade||5,full=got===T;
+ const deeds=full?`a împodobit bradul cu toate cele douăsprezece podoabe, a pus pe masă douăsprezece bucate, a dăruit douăsprezece cadouri celor dragi și a colindat douăsprezece case (câte una pentru fiecare lună a anului), dezlegând cu înțelepciune tainele lumii numite <i>${GT[gr]}</i>.`:`a câștigat până acum ${got} din cele ${T} de comori ale Sărbătorilor și ${S.st.stars} stele aurii, dezlegând cu înțelepciune tainele lumii numite <i>${GT[gr]}</i>. Povestea continuă!`;
+ $('#royal').innerHTML=`<div class="f1"></div><div class="f2"></div><div class="emb" style="top:4.1cqw"></div><div class="emb" style="bottom:3.6cqw"></div>
+ <span class="co" style="left:2.6cqw;top:2.6cqw">${CORNER}</span><span class="co" style="right:2.6cqw;top:2.6cqw;transform:scaleX(-1)">${CORNER}</span><span class="co" style="left:2.6cqw;bottom:2.6cqw;transform:scaleY(-1)">${CORNER}</span><span class="co" style="right:2.6cqw;bottom:2.6cqw;transform:scale(-1,-1)">${CORNER}</span>
+ <div class="in"><div class="crown">${CROWN}</div><h2>Diplomă Regală</h2><p class="s1">dată în Împărăția Sărbătorilor de Iarnă, la ${new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'})}</p>
+ <p class="s2">Prin voia lui Moș Crăciun și a Sfatului Stelelor, se dă de știre tuturor că</p>
+ <div class="nm2">${esc(S.name)}</div><div class="cl">ELEV ÎN CLASA ${esc(CL()).toUpperCase()}</div>
+ <p class="dd">${deeds}</p><p class="s2" style="margin-top:.8cqw">Drept care i se dăruiește titlul de</p><div class="tt">${honor(got)}</div>
+ <div class="em">${MK.map(k=>`<div><span>${MS[k].icon(MS[k].items[MS[k].items.length-1])}</span>${gotN(k)} / ${MS[k].items.length}</div>`).join('')}<div><span style="background:radial-gradient(circle at 50% 35%,#fff2b8,#d4a13e)"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#7c1622"/></svg></span>${S.st.stars} / ${maxStars()} stele</div></div></div>
+ <div class="bt"><div class="sg"><b>Moș Crăciun</b>Împăratul Iernii</div><div class="seal">${SEAL()}</div><div class="sg"><b>Sergiu Godovaniuc</b>Profesor · Sfetnicul Cifrelor</div></div>`}
+function renderEpi(){if(!logged())return;renderRoyal();const T=total(),got=gotAll(),acc=S.st.tries?Math.round(S.st.ok/S.st.tries*100):100;
  $('#eTitle').textContent=honor(got);$('#eDate').textContent=new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
  $('#eWho').innerHTML=`<small>Diploma se acordă elevului</small>${esc(S.name)}<small>Clasa ${esc(CL())} · ${GT[S.grade||5]}</small>`;
  $('#eKpi').innerHTML=[['COMORI CÂȘTIGATE',got,'/ '+T],['STELE AURII',S.st.stars,'/ '+maxStars()],['ACURATEȚE',acc+'%',''],['CORECTE DIN PRIMA',S.st.first,'']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}<span> ${c}</span></b></div>`).join('');
@@ -672,7 +721,7 @@ function check(v){if(!cur||cur.locked)return;const e=cur.ex,r=judge(e,v);
 function award(first){const{k,it}=cur;fanfare();S.done[k][it.id]=true;S.st.ok++;if(first)S.st.first++;S.st.stars+=it.lvl;save();lock();
  fb('ok',`<b>Corect!</b> ${first?'Din prima încercare! ':''}${it.name} ${MS[k].place}. +${it.lvl} ${it.lvl===1?'stea':'stele'}.<details style="margin-top:6px"><summary>Vezi rezolvarea</summary>${solH(cur.ex)}</details>`);
  $('#exB').innerHTML=`<button class="btn gold" data-act="cont">Continuă</button>`;cur.won=true}
-function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won){const k=cur.k,id=cur.it.id;updateChapter(k,id);renderHeader();renderHero();renderEpi();if(k==='carols'&&(gotN('carols')===MS.carols.items.length||id==='c6'))setTimeout(salvo,300);else if(k==='carols')setTimeout(()=>{const c=$('#fwc');if(c){const r=c.getBoundingClientRect();rocket(r.width*(.3+Math.random()*.4),r.height*.2)}},300)}cur=null}
+function closeEx(){$('#mEx').classList.remove('on');if(cur&&cur.won){const k=cur.k,id=cur.it.id;updateChapter(k,id);renderHeader();renderHero();renderEpi();if(k==='carols'&&gotN('carols')===MS.carols.items.length)setTimeout(salvo,300);else if(k==='carols')setTimeout(()=>{const c=$('#fwc');if(c){const r=c.getBoundingClientRect();rocket(r.width*(.3+Math.random()*.4),r.height*.2)}},300)}cur=null}
 
 /* ---------- evenimente ---------- */
 $('#fPin').addEventListener('submit',ev=>{ev.preventDefault();/*pin*/const ph=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)>>>0}return x};if(ph('sarb#'+$('#inPin').value)===2346226292){prof=true;$('#mPin').classList.remove('on');if(logged())MK.forEach(k=>updateChapter(k));$('#bProf').textContent='Setări profesor';openProf()}else $('#pinMsg').textContent='PIN greșit.';$('#inPin').value=''});
