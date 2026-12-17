@@ -192,6 +192,8 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 .kpi b{display:block;font:700 clamp(26px,3.4vw,36px)/1.1 'Cinzel Decorative',serif;color:var(--gold);margin-top:4px}.kpi b span{font-size:.5em;opacity:.65}
 .eg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-bottom:26px}
 .eg h3,.mb h3{font:700 22px 'Cormorant Garamond',serif;font-style:italic;color:var(--gold);margin-bottom:10px}
+.sct{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.sct button{font:700 13px 'Plus Jakarta Sans',sans-serif;padding:7px 12px;min-height:36px;border-radius:999px;border:1px solid rgba(244,206,116,.35);background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer}.sct button[aria-selected=true]{background:linear-gradient(135deg,#f4ce74,#d4a13e);color:#161108;border-color:transparent}
+.vg{cursor:pointer}.vg.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .mini{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(244,206,116,.4)}.mini svg{position:absolute;inset:0;width:100%;height:100%}
 .vit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .vg{padding:12px;border-radius:18px;background:rgba(5,11,22,.65);border:1px solid rgba(244,206,116,.25)}
@@ -217,7 +219,7 @@ h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span class="badge">★ <span id="eTitle"></span></span><span style="font-size:12px;color:var(--mut)">Data: <b id="eDate" style="color:var(--ink)"></b></span></div></div>
 <div class="who" id="eWho"></div></div>
 <div class="kpi" id="eKpi"></div>
-<div class="eg"><div><h3>Bradul tău împodobit</h3><div class="mini" id="eTree"></div></div><div><h3>Vitrina comorilor</h3><div class="vit" id="eVit"></div></div></div>
+<div class="eg"><div><h3 id="eScT">Bradul tău împodobit</h3><div class="sct" id="eTabs" role="tablist"></div><div class="mini" id="eTree"></div><p class="msg" id="eScN" style="margin-top:8px;font-size:13px"></p></div><div><h3>Vitrina comorilor</h3><div class="vit" id="eVit"></div></div></div>
 <div class="mb"><h3 id="eMbT">Stăpânirea temelor</h3><div class="mbs" id="eMb"></div></div>
 <p class="msg" id="eMsg"></p>
 <div class="sig"><div>Semnătura profesorului</div><div>Data acordării</div></div>
@@ -640,12 +642,14 @@ function renderRoyal(){const got=gotAll(),T=total(),gr=S.grade||5,full=got===T;
  <p class="dd">${deeds}</p><p class="s2">Drept care i se dăruiește titlul de</p><div class="tt">${honor(got)}</div>
  <div class="em">${MK.map(k=>`<div><span>${MS[k].icon(MS[k].items[MS[k].items.length-1])}</span>${gotN(k)}/${MS[k].items.length}</div>`).join('')}<div><span class="stv"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="#7c1622"/></svg></span>${S.st.stars}/${maxStars()} ★</div></div></div>
  <div class="pl" style="left:13.6cqw"><b>Moș Crăciun<small>Împăratul Iernii</small></b></div><div class="pl" style="left:67.2cqw"><b>Sergiu Godovaniuc<small>Profesor · Sfetnicul Cifrelor</small></b></div>`}
+let eSc='tree';const SCT={tree:'Bradul tău împodobit',table:'Masa ta de Crăciun',gifts:'Cadourile tale',carols:'Casele colindate'};
+function renderSc(){const M=MS[eSc];$('#eScT').textContent=SCT[eSc];$('#eTabs').innerHTML=MK.map((k,i)=>`<button role="tab" aria-selected="${k===eSc}" data-sc="${k}">${['Bradul','Masa de Crăciun','Cadourile','Colinda'][i]}</button>`).join('');$('#eTree').innerHTML=M.scene(S.done[eSc],{}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');$('#eScN').textContent=`${gotN(eSc)} din ${M.items.length} comori câștigate în capitolul „${M.t}”.`;document.querySelectorAll('#eVit .vg').forEach(v=>v.classList.toggle('sel',v.dataset.sc===eSc))}
 function renderEpi(){if(!logged())return;renderRoyal();$('#pTiles').innerHTML=MK.map(k=>{const g=gotN(k),n=MS[k].items.length;return `<a class="tile" href="#${SL[k]}"><span class="th">${MS[k].scene(S.done[k],{}).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="tb2"><small class="cg">${CHM[k].lab}</small><b>${MS[k].t}</b><span>${g} din ${n} comori</span><span class="bar"><i style="width:${g/n*100}%"></i></span></span></a>`}).join('');const T=total(),got=gotAll(),acc=S.st.tries?Math.round(S.st.ok/S.st.tries*100):100;
  $('#eTitle').textContent=honor(got);$('#eDate').textContent=new Date().toLocaleDateString('ro-RO',{day:'numeric',month:'long',year:'numeric'});
  $('#eWho').innerHTML=`<small>Diploma se acordă elevului</small>${esc(S.name)}<small>Clasa ${esc(CL())} · ${GT[S.grade||5]}</small>`;
  $('#eKpi').innerHTML=[['COMORI CÂȘTIGATE',got,'/ '+T],['STELE AURII',S.st.stars,'/ '+maxStars()],['ACURATEȚE',acc+'%',''],['CORECTE DIN PRIMA',S.st.first,'']].map(([a,b,c])=>`<div><small>${a}</small><b>${b}<span> ${c}</span></b></div>`).join('');
- $('#eTree').innerHTML=sceneTree(S.done.tree,{});
- $('#eVit').innerHTML=MK.map(k=>`<div class="vg"><b>${CHM[k].lab} · ${MS[k].t}</b><div>${MS[k].items.map(i=>`<span class="${S.done[k][i.id]?'':'lk'}" title="${i.name}">${MS[k].icon(i)}</span>`).join('')}</div></div>`).join('');
+ renderSc();
+ $('#eVit').innerHTML=MK.map(k=>`<div class="vg${k===eSc?' sel':''}" data-sc="${k}"><b>${CHM[k].lab} · ${MS[k].t}</b><div>${MS[k].items.map(i=>`<span class="${S.done[k][i.id]?'':'lk'}" title="${i.name}">${MS[k].icon(i)}</span>`).join('')}</div></div>`).join('');
  const gr=S.grade||5,sk=S.sk||{};$('#eMbT').textContent=`Stăpânirea temelor · clasa ${GN[gr]}`;
  $('#eMb').innerHTML=Object.entries(TOPS[gr]).map(([t,l])=>{const x=sk[t]||{a:0,c:0},r=x.a?Math.round(x.c/x.a*100):0;return `<div><p>${l}<span>${x.c}/${x.a} (${r}%)</span></p><div class="bar"><i style="width:${r}%"></i></div></div>`}).join('');
  $('#eMsg').textContent=got===T?`Felicitări! Ai împodobit bradul, ai pregătit masa, ai cumpărat toate cadourile și ai colindat tot satul. Sărbători fericite!`:`Mai ai de câștigat ${T-got} comori. Continuă povestea!`}
@@ -740,7 +744,7 @@ function act(a){
  else if(a==='copy')copyRes();
  else if(a==='music')setMusic(!mus);
  else if(a==='ytmin'){const b=$('#ytBox');b.style.height=b.style.height?'':'34px'}}
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+document.addEventListener('click',ev=>{const sc=ev.target.closest('[data-sc]');if(sc){eSc=sc.dataset.sc;renderSc();return}const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.buy)openEx(b.dataset.k,b.dataset.buy);
  else if(b.dataset.give&&prof){const k=b.dataset.k,it=MS[k].items.find(i=>i.id===b.dataset.give);S.done[k][it.id]=true;S.st.stars+=it.lvl;save();updateChapter(k,it.id);renderHeader();renderEpi();if(k==='tree'||k==='gifts')updateChapter('tree')}
  else if(b.dataset.kp)kpPress(b.dataset.kp);
